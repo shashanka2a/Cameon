@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #1a1a1a;
+    color: #f2efe9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes type-enter {
+  from {
+    transform: translateY(110%) rotate(2deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes record-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 #e6394600;
+  }
+  50% {
+    box-shadow: 0 0 0 5px #e6394628;
+  }
+}
+
+@keyframes scene-drift {
+  from {
+    transform: scale(1.02) translateX(-0.5%);
+  }
+  to {
+    transform: scale(1.1) translateX(0.5%);
+  }
+}
+
+@keyframes focus-lock {
+  0% {
+    scale: 1.8;
+    color: #e63946;
+  }
+  100% {
+    scale: 1;
+    color: #fff;
+  }
+}

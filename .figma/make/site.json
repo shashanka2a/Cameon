@@ -1,0 +1,10 @@
+{
+  "description": "Explore Cameon, a dual-camera video app for creators that captures vertical and widescreen footage in one take, ready to post everywhere without watermarks.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
