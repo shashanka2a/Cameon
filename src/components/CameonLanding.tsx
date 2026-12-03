@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { Logo } from './Logo';
@@ -900,6 +901,12 @@ export function CameonLanding() {
                   © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
                 </span>
                 <div className="flex gap-6 font-sans text-sm text-[#c2beb6]">
+                  <Link
+                    className={`${button} flex items-center hover:text-white`}
+                    href="/privacy"
+                  >
+                    Privacy Policy
+                  </Link>
                   <a
                     className={`${button} flex items-center hover:text-white`}
                     href="https://www.instagram.com/"
