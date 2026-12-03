@@ -119,6 +119,7 @@ export function CameonLanding() {
   const [layout, setLayout] = useState<'PiP' | 'Split' | 'Diagonal'>('PiP');
   const [safe, setSafe] = useState(true);
   const [takes, setTakes] = useState(3);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedPlan, setSelectedPlan] = useState('Free Forever');
   const [download, setDownload] = useState(false);
   const [platform, setPlatform] = useState<'iOS' | 'Android'>('iOS');
@@ -371,18 +372,6 @@ export function CameonLanding() {
               </div>
             </div>
           </div>
-
-          <div
-            className={`${micro} mt-14 flex flex-wrap items-center justify-between gap-5 py-4 text-[#b3b0a9]`}
-          >
-            <span className="text-[#f2efe9]">FILM ONCE. POST EVERYWHERE.</span>
-            <div className="flex flex-wrap gap-5 sm:gap-9">
-              <span>9:16 + 16:9</span>
-              <span>FRONT + BACK</span>
-              <span>4K 60FPS</span>
-              <span>NO WATERMARKS</span>
-            </div>
-          </div>
         </section>
 
         <section
@@ -429,14 +418,12 @@ export function CameonLanding() {
             </div>
             <p className="hidden max-w-62 text-sm leading-6 text-[#a8a6a0] md:block">
               A pocket-sized production studio.
-              <br />
-              Without the production.
             </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <Feature
-              number="01"
+              label="01 / MULTI-FORMAT"
               title="Every ratio. One recording."
               description="A vertical, a horizontal, and your original. Three separate files. Zero compromises."
               tag="DUAL-RATIO CAPTURE"
@@ -469,7 +456,7 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              number="02"
+              label="02 / DUAL LENS"
               title="Both sides of the story."
               description="Capture what you see. And how you see it. Front and back, perfectly in sync."
               tag="DUAL-CAMERA LAYOUTS"
@@ -513,24 +500,148 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              number="03"
+              label="03 / VOICE FLOW"
               title="Stay in your flow."
               description="A teleprompter that follows your voice. Safe zones that keep every word in frame."
               tag="VOICE-TRACKED TELEPROMPTER"
             >
-              <div className="relative mx-auto h-28 w-46 overflow-hidden rounded border border-[#454540] bg-[#1c1c1b] p-4">
-                {safe && (
-                  <div className="absolute inset-x-4 inset-y-2 border-x border-dashed border-[#e63946]/80" />
-                )}
-                <p className="text-center text-sm leading-6 text-[#a8a6a0]">
-                  You don’t need more gear.
-                  <br />
-                  <span className="bg-[#eee9dd] px-1 text-[#232323]">
-                    Just a different perspective.
-                  </span>
-                  <br />
-                  Let’s make something.
-                </p>
+              <div className="relative mx-auto h-28 w-46 overflow-hidden rounded border border-[#454540] bg-[#1c1c1b]">
+                <svg
+                  viewBox="0 0 220 120"
+                  className="h-full w-full"
+                  role="img"
+                  aria-label="Animated voice-tracked teleprompter preview"
+                >
+                  <defs>
+                    <clipPath id="prompter-window">
+                      <rect x="26" y="26" width="168" height="78" rx="4" />
+                    </clipPath>
+                    <linearGradient id="prompter-fade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#1c1c1b" stopOpacity="1" />
+                      <stop offset="22%" stopColor="#1c1c1b" stopOpacity="0" />
+                      <stop offset="78%" stopColor="#1c1c1b" stopOpacity="0" />
+                      <stop offset="100%" stopColor="#1c1c1b" stopOpacity="1" />
+                    </linearGradient>
+                  </defs>
+
+                  <g>
+                    <circle
+                      cx="24"
+                      cy="15"
+                      r="3"
+                      fill="#e63946"
+                      className="motion-safe:animate-pulse"
+                    />
+                    {[
+                      { x: 34, delay: '0ms' },
+                      { x: 39, delay: '120ms' },
+                      { x: 44, delay: '240ms' },
+                      { x: 49, delay: '90ms' },
+                      { x: 54, delay: '180ms' },
+                    ].map((bar) => (
+                      <rect
+                        key={bar.x}
+                        x={bar.x}
+                        y="9"
+                        width="2.5"
+                        height="12"
+                        rx="1.25"
+                        fill="#c4c0b8"
+                        style={{
+                          transformOrigin: `${bar.x + 1.25}px 15px`,
+                          animationDelay: bar.delay,
+                        }}
+                        className="motion-safe:animate-[wave-bar_1s_ease-in-out_infinite]"
+                      />
+                    ))}
+                    <text
+                      x="196"
+                      y="18"
+                      textAnchor="end"
+                      fill="#a8a6a0"
+                      fontSize="8"
+                      fontFamily="var(--font-mono), monospace"
+                      letterSpacing="1"
+                    >
+                      VOICE SYNC
+                    </text>
+                  </g>
+
+                  <rect
+                    x="24"
+                    y="55"
+                    width="172"
+                    height="19"
+                    rx="3"
+                    fill="#eee9dd"
+                  />
+
+                  <g clipPath="url(#prompter-window)">
+                    <g
+                      className="motion-safe:animate-[prompter-scroll_6s_ease-in-out_infinite]"
+                      fontFamily="var(--font-sans), sans-serif"
+                    >
+                      <text
+                        x="110"
+                        y="44"
+                        textAnchor="middle"
+                        fill="#8d8a83"
+                        fontSize="10.5"
+                      >
+                        You don’t need more gear.
+                      </text>
+                      <text
+                        x="110"
+                        y="68"
+                        textAnchor="middle"
+                        fill="#1a1a1a"
+                        fontSize="10.5"
+                        fontWeight="600"
+                      >
+                        Just a different perspective.
+                      </text>
+                      <text
+                        x="110"
+                        y="92"
+                        textAnchor="middle"
+                        fill="#a8a6a0"
+                        fontSize="10.5"
+                      >
+                        Let’s make something.
+                      </text>
+                      <text
+                        x="110"
+                        y="114"
+                        textAnchor="middle"
+                        fill="#8d8a83"
+                        fontSize="10.5"
+                      >
+                        One take. Every frame.
+                      </text>
+                    </g>
+                  </g>
+
+                  <rect
+                    x="26"
+                    y="26"
+                    width="168"
+                    height="78"
+                    fill="url(#prompter-fade)"
+                    pointerEvents="none"
+                  />
+
+                  {safe && (
+                    <g
+                      stroke="#e63946"
+                      strokeOpacity="0.8"
+                      strokeWidth="1"
+                      strokeDasharray="3 3"
+                    >
+                      <line x1="20" y1="8" x2="20" y2="112" />
+                      <line x1="200" y1="8" x2="200" y2="112" />
+                    </g>
+                  )}
+                </svg>
               </div>
               <button
                 type="button"
@@ -548,7 +659,7 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              number="04"
+              label="04 / QUICK STITCH"
               title="Good take. Next take."
               description="Missed a word? Keep the good parts. Retake and stitch without leaving the camera."
               tag="RETAKE & STITCH"
@@ -690,22 +801,50 @@ export function CameonLanding() {
               layouts, and clean exports.
             </p>
           </div>
-          <dl className="grid gap-4 md:grid-cols-2">
-            {FAQ_ITEMS.map((item, idx) => (
-              <div
-                key={item.question}
-                data-reveal
-                className={`rounded-xl border border-[#363634] bg-[#232323] p-6 ${idx === FAQ_ITEMS.length - 1 ? 'md:col-span-2' : ''}`}
-              >
-                <dt className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
-                  {item.question}
-                </dt>
-                <dd className="mt-3 text-sm leading-6 text-[#a8a6a0]">
-                  {item.answer}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="space-y-3">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              const panelId = `faq-panel-${idx}`;
+              return (
+                <div
+                  key={item.question}
+                  data-reveal
+                  className={`rounded-xl border transition-colors duration-300 ${isOpen ? 'border-[#55534d] bg-[#262624]' : 'border-[#363634] bg-[#232323] hover:border-[#4b4b47]'}`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a]"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span className={`${micro} shrink-0 text-[#e63946]`}>
+                        0{idx + 1}
+                      </span>
+                      <span className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
+                        {item.question}
+                      </span>
+                    </span>
+                    <Icon
+                      name="chevron"
+                      className={`!h-5 !w-5 shrink-0 text-[#a8a6a0] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#e63946]' : ''}`}
+                    />
+                  </button>
+                  <div
+                    id={panelId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-6 pb-6 pl-14 text-sm leading-6 text-[#a8a6a0]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section id="download" className="border-y border-[#333] bg-[#232323]">
@@ -747,7 +886,7 @@ export function CameonLanding() {
       <footer className="mx-auto max-w-[1328px] px-6 py-9 lg:px-10">
         <div
           aria-hidden="true"
-          className="group relative mb-10 overflow-hidden pb-6"
+          className="group relative mb-10 overflow-hidden border-b border-[#333] pb-8"
         >
           <span className="block text-[clamp(80px,20vw,275px)] font-semibold leading-[0.95] tracking-[-0.085em] text-[#a8a6a0] transition-colors duration-700 group-hover:text-[#f2efe9]">
             cameon<span className="text-[#e63946]">.</span>
@@ -821,13 +960,13 @@ function StoreButton({
 }
 
 function Feature({
-  number,
+  label,
   title,
   description,
   tag,
   children,
 }: {
-  number: string;
+  label: string;
   title: string;
   description: string;
   tag: string;
@@ -856,7 +995,7 @@ function Feature({
       <div
         className={`${micro} relative mb-4 flex justify-between text-[#a8a6a0]`}
       >
-        <span>F—{number}</span>
+        <span>{label}</span>
         <span className="transition-transform duration-500 group-hover:rotate-90 group-hover:text-[#e63946]">
           +
         </span>

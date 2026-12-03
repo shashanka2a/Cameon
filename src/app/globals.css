@@ -54,3 +54,28 @@
     color: #fff;
   }
 }
+
+@keyframes prompter-scroll {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  45%,
+  60% {
+    transform: translateY(-22px);
+  }
+  85%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

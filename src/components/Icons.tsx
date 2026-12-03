@@ -5,7 +5,8 @@ export type IconName =
   | 'play'
   | 'shield'
   | 'camera'
-  | 'rotate';
+  | 'rotate'
+  | 'chevron';
 
 const ICON_PATHS: Record<IconName, string> = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
@@ -16,6 +17,7 @@ const ICON_PATHS: Record<IconName, string> = {
   shield: 'm12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-4 9 3 3 5-6',
   camera: 'M4 7h4l2-3h4l2 3h4v13H4V7Zm12 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   rotate: 'M4 10a8 8 0 1 1 1 8M4 4v6h6',
+  chevron: 'm6 9 6 6 6-6',
 };
 
 export function Icon({
