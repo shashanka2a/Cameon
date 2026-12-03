@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icons';
 import { Logo } from './Logo';
 import { Scene } from './Scene';
+import { FAQ_ITEMS } from '@/lib/seo-data';
 
 function useMotion() {
   useEffect(() => {
@@ -156,7 +157,7 @@ export function CameonLanding() {
         >
           <Logo priority />
           <div className="hidden gap-9 text-sm text-[#bcbab4] md:flex">
-            {['Features', 'Workflow', 'Pricing'].map((item) => (
+            {['Features', 'Workflow', 'Pricing', 'FAQ'].map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -222,12 +223,6 @@ export function CameonLanding() {
                   os="Android"
                   onClick={() => openDownload('Free Forever', 'Android')}
                 />
-              </div>
-              <div className="mt-5 flex items-center gap-2 text-xs text-[#b5b2ac]">
-                <Icon name="shield" className="!h-4 !w-4" />
-                <span>Free to create.</span>
-                <span className="mx-1 text-[#777]">/</span>
-                <span>No weekly traps. Ever.</span>
               </div>
             </div>
 
@@ -378,7 +373,7 @@ export function CameonLanding() {
           </div>
 
           <div
-            className={`${micro} mt-15 flex flex-wrap items-center justify-between gap-5 border-y border-[#333] py-5 text-[#b3b0a9]`}
+            className={`${micro} mt-14 flex flex-wrap items-center justify-between gap-5 py-4 text-[#b3b0a9]`}
           >
             <span className="text-[#f2efe9]">FILM ONCE. POST EVERYWHERE.</span>
             <div className="flex flex-wrap gap-5 sm:gap-9">
@@ -392,7 +387,7 @@ export function CameonLanding() {
 
         <section
           aria-label="One moment. Every perspective."
-          className="relative mb-20 overflow-hidden border-y border-[#333] py-10 md:py-16"
+          className="relative mb-20 overflow-hidden py-10 md:py-16"
         >
           <div
             aria-hidden="true"
@@ -675,9 +670,42 @@ export function CameonLanding() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center font-mono text-xs text-[#a8a6a0]">
-            NO ADS. NO WATERMARKS. NO “WAIT, I’M PAYING WEEKLY?”
-          </p>
+        </section>
+
+        <section
+          id="faq"
+          className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-20 lg:px-10"
+        >
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className={`${micro} mb-4 text-[#a8a6a0]`}>
+                04 / QUESTIONS &amp; ANSWERS
+              </p>
+              <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[40px]">
+                Built for creators who film everywhere.
+              </h2>
+            </div>
+            <p className="max-w-[18rem] text-sm leading-6 text-[#a8a6a0]">
+              Everything you need to know about dual-ratio capture, split-screen
+              layouts, and clean exports.
+            </p>
+          </div>
+          <dl className="grid gap-4 md:grid-cols-2">
+            {FAQ_ITEMS.map((item, idx) => (
+              <div
+                key={item.question}
+                data-reveal
+                className={`rounded-xl border border-[#363634] bg-[#232323] p-6 ${idx === FAQ_ITEMS.length - 1 ? 'md:col-span-2' : ''}`}
+              >
+                <dt className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
+                  {item.question}
+                </dt>
+                <dd className="mt-3 text-sm leading-6 text-[#a8a6a0]">
+                  {item.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section id="download" className="border-y border-[#333] bg-[#232323]">
@@ -719,7 +747,7 @@ export function CameonLanding() {
       <footer className="mx-auto max-w-[1328px] px-6 py-9 lg:px-10">
         <div
           aria-hidden="true"
-          className="group relative mb-10 overflow-hidden border-b border-[#333] pb-8"
+          className="group relative mb-10 overflow-hidden pb-6"
         >
           <span className="block text-[clamp(80px,20vw,275px)] font-semibold leading-[0.95] tracking-[-0.085em] text-[#a8a6a0] transition-colors duration-700 group-hover:text-[#f2efe9]">
             cameon<span className="text-[#e63946]">.</span>
@@ -756,13 +784,9 @@ export function CameonLanding() {
             </a>
           </div>
         </div>
-        <div className="mt-7 flex flex-wrap justify-between gap-3 border-t border-[#333] pt-6 font-mono text-xs text-[#a8a6a0]">
+        <div className="mt-7 flex flex-wrap justify-between gap-3 pt-4 font-mono text-xs text-[#a8a6a0]">
           <span>
             © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-            ALL SYSTEMS CREATIVE.
           </span>
         </div>
       </footer>

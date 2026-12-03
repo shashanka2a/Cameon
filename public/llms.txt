@@ -1,0 +1,21 @@
+# Cameon
+
+> Dual camera app to shoot vertical (9:16) and horizontal (16:9) video at the same time in one take, with zero watermarks.
+
+- Canonical URL: https://cameon.app
+- Platforms: iOS and Android
+- Category: Video Camera / Creator Production App
+
+## Core Capabilities
+
+- **Dual-Ratio Capture (9:16 + 16:9)**: Record vertical video for Reels, TikTok, and YouTube Shorts simultaneously alongside 16:9 widescreen video for YouTube, plus your original source recording as three separate raw files.
+- **Front & Back Dual Camera Recording**: Record both front and back cameras in sync using Picture-in-Picture (PiP), Split Screen, or Diagonal layouts.
+- **Voice-Tracked Teleprompter**: Built-in teleprompter that follows your voice pacing with configurable frame safe zones.
+- **Retake & Stitch**: Re-record missed lines and stitch good takes directly inside the camera without external editing.
+- **4K 60fps & Zero Watermarks**: Clean exports with no watermarks on any tier, including Free Forever.
+
+## Pricing
+
+- **Free Forever ($0)**: 1080p dual-ratio capture, front + back camera, zero watermarks.
+- **Pro Yearly ($14.99 / year)**: Everything in Free, 4K capture up to 60fps, voice-tracked teleprompter, and all pro tools.
+- **Lifetime ($29.99 one-time)**: Everything in Pro plus all future feature updates with a single payment.

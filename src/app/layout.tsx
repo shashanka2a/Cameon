@@ -17,9 +17,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const siteTitle = 'Cameon — Shoot Wide. Shoot Vertical. One Take.';
+const siteTitle =
+  'Cameon - Dual Camera App | Record Vertical & Horizontal Video';
 const siteDescription =
-  'Capture 9:16 vertical and 16:9 widescreen video simultaneously in one take. Cameon is the dual-camera creator app with voice-tracked teleprompter, retake stitching, and zero watermarks.';
+  'Cameon is a dual camera app to shoot vertical (9:16) and horizontal (16:9) video at the same time—front and back camera, voice teleprompter, zero watermarks.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,14 +32,15 @@ export const metadata: Metadata = {
   applicationName: 'Cameon',
   keywords: [
     'Cameon',
-    'dual camera video app',
-    '9:16 and 16:9 video',
-    'dual ratio capture',
-    'vertical and horizontal recording',
-    'creator camera app',
-    'voice-tracked teleprompter',
-    '4K 60fps mobile video',
-    'no watermark video app',
+    'dual camera app',
+    'shoot vertical and horizontal at the same time',
+    '9:16 and 16:9 video recorder',
+    'front and back camera app',
+    'dual orientation camera',
+    'voice teleprompter camera',
+    'no watermark dual camera',
+    'YouTube and Reels camera',
+    'split screen video recorder',
   ],
   authors: [{ name: 'Cameon' }],
   creator: 'Cameon',
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     siteName: 'Cameon',
-    title: 'Cameon — One Camera. Every Format.',
+    title: siteTitle,
     description: siteDescription,
     images: [
       {
@@ -66,8 +68,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
-    description:
-      'Capture 9:16 and 16:9 at the same time. Two cameras. Zero watermarks. All you.',
+    description: siteDescription,
     images: ['/images/cameon-logo.jpg'],
   },
   icons: {
@@ -75,7 +76,9 @@ export const metadata: Metadata = {
       { url: '/favicon.png', sizes: '64x64', type: 'image/png' },
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
     shortcut: '/favicon.png',
   },
   robots: {
