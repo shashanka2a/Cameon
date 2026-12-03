@@ -17,5 +17,5 @@
 ## Pricing
 
 - **Free Forever ($0)**: 1080p dual-ratio capture, front + back camera, zero watermarks.
-- **Pro Yearly ($14.99 / year)**: Everything in Free, 4K capture up to 60fps, voice-tracked teleprompter, and all pro tools.
-- **Lifetime ($29.99 one-time)**: Everything in Pro plus all future feature updates with a single payment.
+- **Pro Monthly ($7.99 / month)**: Everything in Free, 4K capture up to 60fps, voice-tracked teleprompter, and all pro tools.
+- **Pro Yearly ($59 / year)**: Everything in Pro Monthly plus all future feature updates, saving 38% billed annually.

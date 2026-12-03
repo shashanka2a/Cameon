@@ -57,19 +57,19 @@ const structuredData = {
         },
         {
           '@type': 'Offer',
-          name: 'Pro Yearly',
-          price: '14.99',
+          name: 'Pro Monthly',
+          price: '7.99',
           priceCurrency: 'USD',
           description:
-            '4K capture up to 60fps, voice-tracked teleprompter, and all pro creator tools.',
+          '4K capture up to 60fps, voice-tracked teleprompter, and all pro creator tools billed monthly.',
         },
         {
           '@type': 'Offer',
-          name: 'Lifetime',
-          price: '29.99',
+          name: 'Pro Yearly',
+          price: '59',
           priceCurrency: 'USD',
           description:
-            'One-time payment unlocking all Pro tools and future updates forever.',
+          'Full Pro toolkit and all future feature updates billed annually.',
         },
       ],
     },

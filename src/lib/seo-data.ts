@@ -27,6 +27,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What resolution and pricing options does Cameon offer for YouTube and Reels?',
     answer:
-      'Free Forever ($0) includes 1080p dual-ratio capture and front + back recording. Pro Yearly ($14.99/year) and Lifetime ($29.99 one-time) unlock 4K capture up to 60fps, the voice teleprompter, and all pro tools.',
+    'Free Forever ($0) includes 1080p dual-ratio capture and front + back recording. Pro Monthly ($7.99/month) and Pro Yearly ($59/year) unlock 4K capture up to 60fps, the voice teleprompter, and all pro tools.',
   },
 ];

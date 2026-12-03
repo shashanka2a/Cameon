@@ -73,30 +73,30 @@ const PLANS = [
     pro: false,
   },
   {
-    name: 'Pro Yearly',
-    price: '$14.99',
-    period: '/ year',
-    caption: 'Your whole creative toolkit. Unlocked.',
+    name: 'Pro Monthly',
+    price: '$7.99',
+    period: '/ month',
+    caption: 'Your whole creative toolkit, month to month.',
     features: [
       'Everything in Free',
       '4K capture up to 60fps',
       'Teleprompter + all pro tools',
     ],
     cta: 'Go Pro',
-    pro: true,
+    pro: false,
   },
   {
-    name: 'Lifetime',
-    price: '$29.99',
-    period: '/ once',
-    caption: 'Buy it once. Make things forever.',
+    name: 'Pro Yearly',
+    price: '$59',
+    period: '/ year',
+    caption: 'Save 38% billed annually.',
     features: [
-      'Everything in Pro',
+      'Everything in Pro Monthly',
+      '4K capture up to 60fps',
       'All future feature updates',
-      'One payment. Yours for life.',
     ],
-    cta: 'Make it yours',
-    pro: false,
+    cta: 'Go Pro Yearly',
+    pro: true,
   },
 ] as const;
 
@@ -423,7 +423,6 @@ export function CameonLanding() {
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <Feature
-              label="01 / MULTI-FORMAT"
               title="Every ratio. One recording."
               description="A vertical, a horizontal, and your original. Three separate files. Zero compromises."
               tag="DUAL-RATIO CAPTURE"
@@ -456,7 +455,6 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              label="02 / DUAL LENS"
               title="Both sides of the story."
               description="Capture what you see. And how you see it. Front and back, perfectly in sync."
               tag="DUAL-CAMERA LAYOUTS"
@@ -500,7 +498,6 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              label="03 / VOICE FLOW"
               title="Stay in your flow."
               description="A teleprompter that follows your voice. Safe zones that keep every word in frame."
               tag="VOICE-TRACKED TELEPROMPTER"
@@ -659,7 +656,6 @@ export function CameonLanding() {
             </Feature>
 
             <Feature
-              label="04 / QUICK STITCH"
               title="Good take. Next take."
               description="Missed a word? Keep the good parts. Retake and stitch without leaving the camera."
               tag="RETAKE & STITCH"
@@ -787,227 +783,216 @@ export function CameonLanding() {
           id="faq"
           className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-20 lg:px-10"
         >
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className={`${micro} mb-4 text-[#a8a6a0]`}>
-                04 / QUESTIONS &amp; ANSWERS
-              </p>
-              <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[40px]">
-                Built for creators who film everywhere.
-              </h2>
-            </div>
-            <p className="max-w-[18rem] text-sm leading-6 text-[#a8a6a0]">
-              Everything you need to know about dual-ratio capture, split-screen
-              layouts, and clean exports.
-            </p>
-          </div>
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              const panelId = `faq-panel-${idx}`;
-              return (
-                <div
-                  key={item.question}
-                  data-reveal
-                  className={`rounded-xl border transition-colors duration-300 ${isOpen ? 'border-[#55534d] bg-[#262624]' : 'border-[#363634] bg-[#232323] hover:border-[#4b4b47]'}`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a]"
-                  >
-                    <span className="flex items-baseline gap-4">
-                      <span className={`${micro} shrink-0 text-[#e63946]`}>
-                        0{idx + 1}
-                      </span>
-                      <span className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
-                        {item.question}
-                      </span>
-                    </span>
-                    <Icon
-                      name="chevron"
-                      className={`!h-5 !w-5 shrink-0 text-[#a8a6a0] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#e63946]' : ''}`}
-                    />
-                  </button>
-                  <div
-                    id={panelId}
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="px-6 pb-6 pl-14 text-sm leading-6 text-[#a8a6a0]">
-                        {item.answer}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section id="download" className="border-y border-[#333] bg-[#232323]">
-          <div className="mx-auto flex max-w-[1328px] flex-col items-start justify-between gap-7 px-6 py-12 md:flex-row md:items-center lg:px-10">
-            <div>
-              <p
-                className={`${micro} mb-3 flex items-center gap-2 text-[#bdb9b1]`}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                READY WHEN YOU ARE
-              </p>
-              <h2 className="text-3xl font-medium tracking-[-0.05em]">
-                Your next great take starts here.
-              </h2>
-              {download && (
-                <p
-                  role="status"
-                  className="mt-3 max-w-lg text-sm leading-6 text-[#ccc8c0]"
-                >
-                  {selectedPlan} for {platform} selected. Cameon is coming soon
-                  — store downloads and purchases aren’t live in this preview.
+              <div className="mb-10">
+                <p className={`${micro} mb-4 text-[#a8a6a0]`}>
+                  04 / QUESTIONS &amp; ANSWERS
                 </p>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <StoreButton
-                os="iOS"
-                onClick={() => openDownload(selectedPlan, 'iOS')}
-              />
-              <StoreButton
-                os="Android"
-                onClick={() => openDownload(selectedPlan, 'Android')}
-              />
-            </div>
-          </div>
-        </section>
-      </main>
+                <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[40px]">
+                  Built for creators who film everywhere.
+                </h2>
+              </div>
+              <div className="space-y-3">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  const panelId = `faq-panel-${idx}`;
+                  return (
+                    <div
+                      key={item.question}
+                      data-reveal
+                      className={`rounded-xl border transition-colors duration-300 ${isOpen ? 'border-[#55534d] bg-[#262624]' : 'border-[#363634] bg-[#232323] hover:border-[#4b4b47]'}`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a]"
+                      >
+                        <span className="flex items-baseline gap-4">
+                          <span className={`${micro} shrink-0 text-[#e63946]`}>
+                            0{idx + 1}
+                          </span>
+                          <span className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
+                            {item.question}
+                          </span>
+                        </span>
+                        <Icon
+                          name="chevron"
+                          className={`!h-5 !w-5 shrink-0 text-[#a8a6a0] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#e63946]' : ''}`}
+                        />
+                      </button>
+                      <div
+                        id={panelId}
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="px-6 pb-6 pl-14 text-sm leading-6 text-[#a8a6a0]">
+                            {item.answer}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
 
-      <footer className="mx-auto max-w-[1328px] px-6 py-9 lg:px-10">
-        <div
-          aria-hidden="true"
-          className="group relative mb-10 overflow-hidden border-b border-[#333] pb-8"
-        >
-          <span className="block text-[clamp(80px,20vw,275px)] font-semibold leading-[0.95] tracking-[-0.085em] text-[#a8a6a0] transition-colors duration-700 group-hover:text-[#f2efe9]">
-            cameon<span className="text-[#e63946]">.</span>
-          </span>
-          <span
-            className={`${micro} absolute bottom-10 right-0 hidden text-[#a8a6a0] md:block`}
-          >
-            DESIGNED TO
-            <br />
-            SEE DIFFERENTLY. ↗
-          </span>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-6">
-          <Logo />
-          <p className={`${micro} text-[#a8a6a0]`}>
-            FILM ONCE. POST EVERYWHERE.
-          </p>
-          <div className="flex gap-6 text-sm text-[#c2beb6]">
-            <a
-              className={`${button} flex items-center hover:text-white`}
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noreferrer"
+            <section id="download" className="border-y border-[#333] bg-[#232323]">
+              <div className="mx-auto flex max-w-[1328px] flex-col items-start justify-between gap-7 px-6 py-12 md:flex-row md:items-center lg:px-10">
+                <div>
+                  <p
+                    className={`${micro} mb-3 flex items-center gap-2 text-[#bdb9b1]`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                    READY WHEN YOU ARE
+                  </p>
+                  <h2 className="text-3xl font-medium tracking-[-0.05em]">
+                    Your next great take starts here.
+                  </h2>
+                  {download && (
+                    <p
+                      role="status"
+                      className="mt-3 max-w-lg text-sm leading-6 text-[#ccc8c0]"
+                    >
+                      {selectedPlan} for {platform} selected. Cameon is coming soon
+                      — store downloads and purchases aren’t live in this preview.
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <StoreButton
+                    os="iOS"
+                    onClick={() => openDownload(selectedPlan, 'iOS')}
+                  />
+                  <StoreButton
+                    os="Android"
+                    onClick={() => openDownload(selectedPlan, 'Android')}
+                  />
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <footer className="mx-auto max-w-[1328px] px-6 py-9 lg:px-10">
+            <div
+              aria-hidden="true"
+              className="group relative mb-10 overflow-hidden border-b border-[#333] pb-8"
             >
-              Instagram ↗
-            </a>
-            <a
-              className={`${button} flex items-center hover:text-white`}
-              href="https://www.tiktok.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              TikTok ↗
-            </a>
-          </div>
+              <span className="block text-[clamp(80px,20vw,275px)] font-semibold leading-[0.95] tracking-[-0.085em] text-[#a8a6a0] transition-colors duration-700 group-hover:text-[#f2efe9]">
+                cameon<span className="text-[#e63946]">.</span>
+              </span>
+              <span
+                className={`${micro} absolute bottom-10 right-0 hidden text-[#a8a6a0] md:block`}
+              >
+                DESIGNED TO
+                <br />
+                SEE DIFFERENTLY. ↗
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-6">
+              <Logo />
+              <p className={`${micro} text-[#a8a6a0]`}>
+                FILM ONCE. POST EVERYWHERE.
+              </p>
+              </div>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#a8a6a0]">
+                <span>
+                  © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
+                </span>
+                <div className="flex gap-6 font-sans text-sm text-[#c2beb6]">
+                  <a
+                    className={`${button} flex items-center hover:text-white`}
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Instagram ↗
+                  </a>
+                  <a
+                    className={`${button} flex items-center hover:text-white`}
+                    href="https://www.tiktok.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    TikTok ↗
+                  </a>
+                </div>
+              </div>
+          </footer>
         </div>
-        <div className="mt-7 flex flex-wrap justify-between gap-3 pt-4 font-mono text-xs text-[#a8a6a0]">
-          <span>
-            © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
-          </span>
-        </div>
-      </footer>
-    </div>
-  );
+        );
 }
 
-function StoreButton({
-  os,
-  onClick,
+        function StoreButton({
+          os,
+          onClick,
 }: {
-  os: 'iOS' | 'Android';
+          os: 'iOS' | 'Android';
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`${button} flex min-w-36 items-center justify-center gap-2.5 rounded-lg border border-[#55534d] bg-[#f2efe9] px-4 py-2 text-[#1a1a1a] hover:bg-white`}
-    >
-      <Icon name={os === 'iOS' ? 'apple' : 'play'} className="!h-6 !w-6" />
-      <span className="text-left">
-        <span className="block text-xs leading-4">
-          {os === 'iOS' ? 'Download on the' : 'GET IT ON'}
-        </span>
-        <span className="block text-base font-semibold leading-5">
-          {os === 'iOS' ? 'App Store' : 'Google Play'}
-        </span>
-      </span>
-    </button>
-  );
+        <button
+          type="button"
+          onClick={onClick}
+          className={`${button} flex min-w-36 items-center justify-center gap-2.5 rounded-lg border border-[#55534d] bg-[#f2efe9] px-4 py-2 text-[#1a1a1a] hover:bg-white`}
+        >
+          <Icon name={os === 'iOS' ? 'apple' : 'play'} className="!h-6 !w-6" />
+          <span className="text-left">
+            <span className="block text-xs leading-4">
+              {os === 'iOS' ? 'Download on the' : 'GET IT ON'}
+            </span>
+            <span className="block text-base font-semibold leading-5">
+              {os === 'iOS' ? 'App Store' : 'Google Play'}
+            </span>
+          </span>
+        </button>
+        );
 }
 
-function Feature({
-  label,
-  title,
-  description,
-  tag,
-  children,
+        function Feature({
+          title,
+          description,
+          tag,
+          children,
 }: {
-  label: string;
-  title: string;
-  description: string;
-  tag: string;
-  children: React.ReactNode;
+        title: string;
+        description: string;
+        tag: string;
+        children: React.ReactNode;
 }) {
   return (
-    <article
-      onPointerMove={(event) => {
-        if (event.pointerType !== 'mouse') return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty(
-          '--spot-x',
-          `${event.clientX - bounds.left}px`,
+        <article
+          onPointerMove={(event) => {
+            if (event.pointerType !== 'mouse') return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              '--spot-x',
+              `${event.clientX - bounds.left}px`,
+            );
+            event.currentTarget.style.setProperty(
+              '--spot-y',
+              `${event.clientY - bounds.top}px`,
+            );
+          }}
+          className="group relative min-w-0 overflow-hidden rounded-xl border border-[#363634] bg-[#232323] p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#777268] hover:shadow-[0_15px_40px_#0003]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(260px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),#f2efe909,transparent)]"
+          />
+          <div
+            className={`${micro} relative mb-4 flex justify-between gap-2 text-[#a8a6a0]`}
+          >
+            <span>{tag}</span>
+            <span className="transition-transform duration-500 group-hover:rotate-90 group-hover:text-[#e63946]">
+              +
+            </span>
+          </div>
+          <div className="relative mb-6 flex h-41 flex-col justify-center transition-transform duration-700 ease-out group-hover:-translate-y-1 motion-reduce:transform-none">
+            {children}
+          </div>
+          <h3 className="mb-3 text-lg font-medium tracking-[-0.035em]">{title}</h3>
+          <p className="text-sm leading-6 text-[#a8a6a0]">{description}</p>
+        </article>
         );
-        event.currentTarget.style.setProperty(
-          '--spot-y',
-          `${event.clientY - bounds.top}px`,
-        );
-      }}
-      className="group relative min-w-0 overflow-hidden rounded-xl border border-[#363634] bg-[#232323] p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#777268] hover:shadow-[0_15px_40px_#0003]"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(260px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),#f2efe909,transparent)]"
-      />
-      <div
-        className={`${micro} relative mb-4 flex justify-between text-[#a8a6a0]`}
-      >
-        <span>{label}</span>
-        <span className="transition-transform duration-500 group-hover:rotate-90 group-hover:text-[#e63946]">
-          +
-        </span>
-      </div>
-      <div className="relative mb-6 flex h-41 flex-col justify-center transition-transform duration-700 ease-out group-hover:-translate-y-1 motion-reduce:transform-none">
-        {children}
-      </div>
-      <p className="mb-3 font-mono text-xs tracking-[0.06em] text-[#b4b0a9]">
-        {tag}
-      </p>
-      <h3 className="mb-3 text-lg font-medium tracking-[-0.035em]">{title}</h3>
-      <p className="text-sm leading-6 text-[#a8a6a0]">{description}</p>
-    </article>
-  );
 }
