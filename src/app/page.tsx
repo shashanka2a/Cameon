@@ -17,7 +17,10 @@ const structuredData = {
         width: 1024,
         height: 1024,
       },
-      sameAs: ['https://www.instagram.com/', 'https://www.tiktok.com/'],
+      sameAs: [
+        'https://www.instagram.com/cameon_app',
+        'https://www.tiktok.com/@cameon_app',
+      ],
     },
     {
       '@type': 'WebSite',

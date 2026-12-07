@@ -913,7 +913,7 @@ export function CameonLanding() {
             </Link>
             <a
               className={`${button} flex items-center hover:text-white`}
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/cameon_app"
               target="_blank"
               rel="noreferrer"
             >
@@ -921,7 +921,7 @@ export function CameonLanding() {
             </a>
             <a
               className={`${button} flex items-center hover:text-white`}
-              href="https://www.tiktok.com/"
+              href="https://www.tiktok.com/@cameon_app"
               target="_blank"
               rel="noreferrer"
             >
