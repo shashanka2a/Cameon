@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "cameon-app",
+    "slug": "cameon-app",
+    "name": "Cameon",
+    "slug": "cameon",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#1a1a1a",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a1a"
+    },
+    "ios": {
+      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.cameon.camera",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Cameon needs camera access to preview and record 9:16 vertical and 16:9 widescreen video with front and back camera layouts.",
+        "NSMicrophoneUsageDescription": "Cameon needs microphone access to record audio in your videos and pace the voice-tracked teleprompter locally on your device.",
+        "NSPhotoLibraryUsageDescription": "Cameon needs photo library access to review and stitch clips you select.",
+        "NSPhotoLibraryAddUsageDescription": "Cameon saves your watermark-free 9:16, 16:9, and stitched videos to your photo library."
+      }
+    },
+    "android": {
+      "package": "app.cameon.camera",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1a1a1a",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_MEDIA_VIDEO",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  },
+  "plugins": [
+    [
+      "expo-camera",
+      {
+        "cameraPermission": "Allow Cameon to access your camera for dual-ratio and front + back recording.",
+        "microphonePermission": "Allow Cameon to access your microphone for video audio and voice-tracked teleprompter pacing.",
+        "recordAudioAndroid": true
+      }
+    ],
+    [
+      "expo-media-library",
+      {
+        "photosPermission": "Allow Cameon to access your photos to stitch takes.",
+        "savePhotosPermission": "Allow Cameon to save clean, watermark-free videos to your photo library."
+      }
+    ],
+    "expo-audio",
+    "expo-video"
+  ]
+}
+}

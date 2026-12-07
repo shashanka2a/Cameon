@@ -905,6 +905,12 @@ export function CameonLanding() {
             >
               Privacy Policy
             </Link>
+            <Link
+              className={`${button} flex items-center hover:text-white`}
+              href="/terms"
+            >
+              Terms of Use
+            </Link>
             <a
               className={`${button} flex items-center hover:text-white`}
               href="https://www.instagram.com/"

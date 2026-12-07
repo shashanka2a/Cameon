@@ -238,6 +238,9 @@ export default function PrivacyPolicyPage() {
             <Link href="/" className="hover:text-white">
               Home
             </Link>
+            <Link href="/terms" className="hover:text-white">
+              Terms of Use
+            </Link>
             <a
               href="mailto:privacy@cameon.app"
               className="hover:text-white"
