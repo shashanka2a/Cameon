@@ -235,9 +235,12 @@ export default function TermsPage() {
           <span>
             © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
           </span>
-          <div className="flex gap-6 font-sans text-sm text-[#c2beb6]">
+          <div className="flex flex-wrap gap-6 font-sans text-sm text-[#c2beb6]">
             <Link href="/" className="hover:text-white">
               Home
+            </Link>
+            <Link href="/support" className="hover:text-white">
+              Support
             </Link>
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy

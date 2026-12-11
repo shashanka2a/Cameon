@@ -898,7 +898,13 @@ export function CameonLanding() {
           <span>
             © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
           </span>
-          <div className="flex gap-6 font-sans text-sm text-[#c2beb6]">
+          <div className="flex flex-wrap gap-6 font-sans text-sm text-[#c2beb6]">
+            <Link
+              className={`${button} flex items-center hover:text-white`}
+              href="/support"
+            >
+              Support
+            </Link>
             <Link
               className={`${button} flex items-center hover:text-white`}
               href="/privacy"
