@@ -8,7 +8,6 @@ const micro = 'font-mono text-xs uppercase tracking-[0.13em]';
 const button =
   'min-h-11 transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] cursor-pointer';
 
-type LibraryFilter = 'All' | 'Dual' | 'Single' | 'Front/Back';
 type FeedLayout = 'Split' | 'PiP' | 'Circle';
 
 const LIBRARY_TAKES = [
@@ -68,7 +67,6 @@ export function FeaturesShowcase() {
   const [safeZones, setSafeZones] = useState(true);
   const [prompterCue, setPrompterCue] = useState(0);
 
-  const [libraryFilter, setLibraryFilter] = useState<LibraryFilter>('All');
   const [activeTakeIdx, setActiveTakeIdx] = useState(0);
 
   useEffect(() => {
@@ -89,11 +87,6 @@ export function FeaturesShowcase() {
 
     return () => window.clearInterval(timer);
   }, [dualAutoLoop, feedAutoLoop]);
-
-  const visibleTakes =
-    libraryFilter === 'All'
-      ? LIBRARY_TAKES
-      : LIBRARY_TAKES.filter((t) => t.badge === libraryFilter);
 
   return (
     <section
@@ -120,61 +113,39 @@ export function FeaturesShowcase() {
         <BentoCard
           className="lg:col-span-7"
           tag="01 · DUAL-RATIO CAPTURE"
-          accent="FLAGSHIP ENGINE"
           featured
         >
           <div className="grid flex-1 items-center gap-6 md:grid-cols-[0.95fr_1.05fr]">
-            <div className="flex flex-col justify-between gap-5">
+            <div className="flex flex-col justify-between gap-6">
               <div>
-                <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[30px] md:leading-[1.12]">
+                <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[32px] md:leading-[1.1]">
                   One Take. Two Formats.
                 </h3>
-                <p className="mt-3 text-[15px] leading-6 text-[#c4c1ba]">
+                <p className="mt-3.5 text-[15px] leading-6 text-[#c4c1ba]">
                   Capture 9:16 vertical for Reels and Shorts alongside 16:9
                   widescreen for YouTube in one take—three clean files, zero
                   cropping compromise.
                 </p>
               </div>
 
-              <div className="space-y-3 border-t border-[#343431] pt-4">
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    aria-pressed={portraitPrimary}
-                    onClick={() => {
-                      setDualAutoLoop(false);
-                      setPortraitPrimary(true);
-                    }}
-                    className={`${button} rounded-full px-3.5 font-mono text-[11px] ${portraitPrimary ? 'bg-[#f2efe9] font-semibold text-[#1a1a1a]' : 'border border-[#454540] bg-[#1a1a1a] text-[#bcbab4] hover:text-white'}`}
-                  >
-                    9:16 PORTRAIT
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={!portraitPrimary}
-                    onClick={() => {
-                      setDualAutoLoop(false);
-                      setPortraitPrimary(false);
-                    }}
-                    className={`${button} rounded-full px-3.5 font-mono text-[11px] ${!portraitPrimary ? 'bg-[#f2efe9] font-semibold text-[#1a1a1a]' : 'border border-[#454540] bg-[#1a1a1a] text-[#bcbab4] hover:text-white'}`}
-                  >
-                    16:9 LANDSCAPE
-                  </button>
+              <div className="space-y-3 border-t border-[#2e2e2b] pt-4">
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#d4d0c8]">
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                    9:16 Vertical
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                    16:9 Widescreen
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                    3 Raw Files
+                  </span>
                 </div>
-
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#a8a6a0]">
-                  <span>OUTPUT: 3 RAW FILES</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDualAutoLoop(false);
-                      setPortraitPrimary((v) => !v);
-                    }}
-                    className="cursor-pointer text-[#ff8790] hover:text-white"
-                  >
-                    SWAP ⇄
-                  </button>
-                </div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#9b9890]">
+                  ACTIVE PREVIEW · {portraitPrimary ? '9:16 PORTRAIT' : '16:9 LANDSCAPE'}
+                </p>
               </div>
             </div>
 
@@ -515,56 +486,29 @@ export function FeaturesShowcase() {
         <BentoCard
           className="lg:col-span-7"
           tag="04 · ORGANISED LIBRARY"
-          accent="ZERO WATERMARKS"
         >
           <div className="grid flex-1 items-center gap-6 md:grid-cols-[0.9fr_1.1fr]">
-            <div className="flex flex-col justify-between gap-5">
+            <div className="flex flex-col justify-between gap-6">
               <div>
-                <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[28px] md:leading-[1.14]">
+                <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[30px] md:leading-[1.12]">
                   Organised Library
                 </h3>
-                <p className="mt-3 text-[15px] leading-6 text-[#c4c1ba]">
-                  Every recording automatically tagged by Dual, Single, or
-                  Front/Back with resolution and timestamps—ready for instant
-                  watermark-free sharing.
+                <p className="mt-3.5 text-[15px] leading-6 text-[#c4c1ba]">
+                  Every recording neatly grouped with format badges, resolution
+                  details, and timestamps—ready for instant watermark-free
+                  export.
                 </p>
               </div>
 
-              <div className="space-y-3 border-t border-[#343431] pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#a8a6a0]">
-                  FILTER LIBRARY
-                </p>
-                <div
-                  className="flex flex-wrap gap-1.5"
-                  role="group"
-                  aria-label="Filter saved recordings"
-                >
-                  {(['All', 'Dual', 'Single', 'Front/Back'] as const).map(
-                    (filter) => {
-                      const active = libraryFilter === filter;
-                      return (
-                        <button
-                          key={filter}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setLibraryFilter(filter)}
-                          className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${active ? 'bg-[#f2efe9] text-[#1a1a1a]' : 'border border-[#3d3d3a] bg-[#1a1a1a] text-[#bcbab4] hover:text-white'}`}
-                        >
-                          {filter}
-                        </button>
-                      );
-                    },
-                  )}
-                </div>
-                <p className="font-mono text-[11px] text-[#a8a6a0]">
-                  SHOWING {visibleTakes.length} OF {LIBRARY_TAKES.length} TAKES
-                </p>
+              <div className="space-y-2 border-t border-[#2e2e2b] pt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#9b9890]">
+                <p className="text-[#d4d0c8]">4K 60FPS · CLEAN EXPORTS</p>
+                <p>ZERO WATERMARKS · READY TO SHARE</p>
               </div>
             </div>
 
-            {/* Frameless 3:4 iPad Saved Recordings UI */}
+            {/* Frameless 3:4 iPad Saved Recordings UI (no filter clutter) */}
             <div className="relative mx-auto flex aspect-[3/4] w-full max-w-[330px] flex-col overflow-hidden rounded-2xl border border-[#3d3d3a] bg-[#141413] p-3.5">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3.5 flex items-center justify-between">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-[#232323] text-xs text-[#bcbab4]">
                   ‹
                 </span>
@@ -576,27 +520,9 @@ export function FeaturesShowcase() {
                 </span>
               </div>
 
-              <div className="mb-3 flex flex-wrap gap-1">
-                {(['All', 'Dual', 'Single', 'Front/Back'] as const).map(
-                  (filter) => {
-                    const active = libraryFilter === filter;
-                    return (
-                      <button
-                        key={filter}
-                        type="button"
-                        onClick={() => setLibraryFilter(filter)}
-                        className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-colors ${active ? 'bg-[#f2efe9] text-[#1a1a1a]' : 'border border-white/10 bg-[#232323] text-[#bcbab4]'}`}
-                      >
-                        {filter}
-                      </button>
-                    );
-                  },
-                )}
-              </div>
-
-              <div className="grid flex-1 grid-cols-2 gap-2 overflow-hidden">
-                {visibleTakes.slice(0, 4).map((take, idx) => {
-                  const isHighlighted = idx === activeTakeIdx % visibleTakes.length;
+              <div className="grid flex-1 grid-cols-2 gap-2.5 overflow-hidden">
+                {LIBRARY_TAKES.map((take, idx) => {
+                  const isHighlighted = idx === activeTakeIdx;
                   return (
                     <div
                       key={take.id}
@@ -653,13 +579,11 @@ export function FeaturesShowcase() {
 
 function BentoCard({
   tag,
-  accent,
   featured = false,
   className = '',
   children,
 }: {
   tag: string;
-  accent?: string;
   featured?: boolean;
   className?: string;
   children: React.ReactNode;
@@ -678,26 +602,17 @@ function BentoCard({
           `${event.clientY - bounds.top}px`,
         );
       }}
-      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-[#232323] p-6 transition-[border-color,box-shadow] duration-500 hover:shadow-[0_24px_60px_#0005] ${featured ? 'border-[#4a4842] hover:border-[#8c877c]' : 'border-[#363634] hover:border-[#777268]'} ${className}`}
+      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-[#20201f] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-[border-color,box-shadow] duration-500 hover:shadow-[0_24px_60px_#0006,inset_0_1px_0_rgba(255,255,255,0.08)] ${featured ? 'border-[#44423c] hover:border-[#7d786e]' : 'border-[#32322f] hover:border-[#626059]'} ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(360px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),#f2efe90b,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(360px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),#f2efe90a,transparent)]"
       />
       <div
         className={`${micro} relative mb-5 flex items-center justify-between gap-2 text-[#9b9890]`}
       >
         <span>{tag}</span>
-        <div className="flex items-center gap-2">
-          {accent && (
-            <span className="rounded-full bg-[#e63946]/12 px-2.5 py-0.5 text-[10px] text-[#ff8790]">
-              {accent}
-            </span>
-          )}
-          <span className="transition-transform duration-500 group-hover:rotate-90 group-hover:text-[#e63946]">
-            +
-          </span>
-        </div>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#45443f] transition-colors duration-300 group-hover:bg-[#e63946]" />
       </div>
       <div className="relative flex flex-1 flex-col">{children}</div>
     </article>

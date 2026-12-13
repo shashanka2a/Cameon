@@ -98,10 +98,22 @@ const SHARED_PRO_FEATURES = [
 ] as const;
 
 const TRUST_ITEMS = [
-  '4K / 60 FPS',
-  'Dual Capture',
-  'No Watermarks',
-  'Native iOS',
+  {
+    label: '4K / 60 FPS',
+    icon: 'M4 6h16v12H4V6Zm4 4h2v4M14 10h2v4h-2v-4Z',
+  },
+  {
+    label: 'Dual Capture',
+    icon: 'M4 5h9v14H4V5Zm7 4h9v9h-9V9Z',
+  },
+  {
+    label: 'No Watermarks',
+    icon: 'm12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-3.5 9 2.5 2.5 4.5-5',
+  },
+  {
+    label: 'Voice Teleprompter',
+    icon: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 1 1-6 0V6a3 3 0 0 1 3-3Zm-6 8a6 6 0 0 0 12 0M12 17v4m-3 0h6',
+  },
 ] as const;
 
 export function CameonLanding() {
@@ -202,11 +214,22 @@ export function CameonLanding() {
           <div className="mt-10 grid grid-cols-2 gap-3 border-y border-[#2d2d2b] py-4 sm:grid-cols-4">
             {TRUST_ITEMS.map((item) => (
               <div
-                key={item}
-                className="flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#c8c5be]"
+                key={item.label}
+                className="flex items-center justify-center gap-2.5 font-mono text-xs uppercase tracking-[0.11em] text-[#d4d0c8]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                <span>{item}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 shrink-0 text-[#e63946]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={item.icon} />
+                </svg>
+                <span>{item.label}</span>
               </div>
             ))}
           </div>
@@ -390,27 +413,6 @@ export function CameonLanding() {
           </div>
         </section>
 
-        <section id="download" className="border-y border-[#333] bg-[#232323]">
-          <div className="mx-auto flex max-w-[1328px] flex-col items-start justify-between gap-7 px-6 py-12 md:flex-row md:items-center lg:px-10">
-            <div>
-              <p
-                className={`${micro} mb-3 flex items-center gap-2 text-[#bdb9b1]`}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                READY WHEN YOU ARE
-              </p>
-              <h2 className="text-3xl font-medium tracking-[-0.05em]">
-                Your next great take starts here.
-              </h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <StoreButton os="iOS" href={APP_STORE_URL} />
-              {/* Google Play didn't launch yet — uncomment when live
-              <StoreButton os="Android" href={PLAY_STORE_URL} />
-              */}
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="mx-auto max-w-[1328px] px-6 pb-24 pt-9 md:pb-9 lg:px-10">
