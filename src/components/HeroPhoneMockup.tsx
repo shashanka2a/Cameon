@@ -39,7 +39,7 @@ export function HeroPhoneMockup() {
   }, []);
 
   return (
-    <div className="relative flex min-w-0 flex-col items-center pb-6 pt-2">
+    <div className="relative flex min-w-0 flex-col items-center pb-3 pt-1">
       {/* Subtle radial dot matrix */}
       <div
         aria-hidden="true"
@@ -51,8 +51,8 @@ export function HeroPhoneMockup() {
         className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e63946]/10 blur-3xl motion-safe:animate-pulse"
       />
 
-      {/* Floating Cropped iPhone Video Loop */}
-      <div className="relative w-full max-w-[310px] sm:max-w-[336px]">
+      {/* Floating Cropped iPhone Video Loop (~15% larger) */}
+      <div className="relative w-full max-w-[356px] sm:max-w-[386px]">
         <div className="relative aspect-[916/1752] w-full overflow-hidden rounded-[48px] drop-shadow-[0_32px_60px_rgba(0,0,0,0.72)] motion-safe:animate-[hero-float_6s_ease-in-out_infinite]">
           <video
             ref={videoRef}
@@ -77,12 +77,12 @@ export function HeroPhoneMockup() {
         {/* Synced breathing ground shadow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-5 left-1/2 h-6 w-56 rounded-full bg-black/70 blur-xl motion-safe:animate-[hero-shadow_6s_ease-in-out_infinite]"
+          className="pointer-events-none absolute -bottom-5 left-1/2 h-6 w-64 rounded-full bg-black/70 blur-xl motion-safe:animate-[hero-shadow_6s_ease-in-out_infinite]"
         />
       </div>
 
       {/* Synced looping capability indicator */}
-      <div className="mt-8 flex flex-col items-center gap-2.5">
+      <div className="mt-6 flex flex-col items-center gap-2">
         <p
           role="status"
           className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#c6c3bd]"

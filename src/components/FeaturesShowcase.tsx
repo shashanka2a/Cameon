@@ -98,18 +98,18 @@ export function FeaturesShowcase() {
   return (
     <section
       id="features"
-      className="mx-auto max-w-[1328px] scroll-mt-28 px-6 pb-22 lg:px-10"
+      className="mx-auto max-w-[1328px] scroll-mt-28 px-6 pb-14 lg:px-10"
     >
-      <div className="mb-10 flex items-end justify-between gap-5">
+      <div className="mb-8 flex items-end justify-between gap-5">
         <div>
-          <p className={`${micro} mb-4 text-[#a8a6a0]`}>
+          <p className={`${micro} mb-3 text-[#9b9890]`}>
             01 / BUILT FOR THE WAY YOU CREATE
           </p>
           <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[42px]">
             Less setup. More making.
           </h2>
         </div>
-        <p className="hidden max-w-62 text-sm leading-6 text-[#a8a6a0] md:block">
+        <p className="hidden max-w-62 text-sm leading-6 text-[#b3b0a9] md:block">
           A pocket-sized production studio.
         </p>
       </div>
@@ -127,9 +127,9 @@ export function FeaturesShowcase() {
             <div className="flex flex-col justify-between gap-5">
               <div>
                 <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[30px] md:leading-[1.12]">
-                  Record Portrait &amp; Landscape.
+                  One Take. Two Formats.
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-[#a8a6a0]">
+                <p className="mt-3 text-[15px] leading-6 text-[#c4c1ba]">
                   Capture 9:16 vertical for Reels and Shorts alongside 16:9
                   widescreen for YouTube in one take—three clean files, zero
                   cropping compromise.
@@ -403,9 +403,9 @@ export function FeaturesShowcase() {
           </div>
 
           <h3 className="mb-1.5 text-xl font-medium tracking-[-0.035em] text-[#f2efe9]">
-            Dual Mode Recording.
+            Front &amp; Back Recording
           </h3>
-          <p className="text-sm leading-6 text-[#a8a6a0]">
+          <p className="text-[15px] leading-6 text-[#c4c1ba]">
             Capture front &amp; back cameras in sync. Switch between Split, PiP,
             and Circle layouts or swap lenses live.
           </p>
@@ -503,9 +503,9 @@ export function FeaturesShowcase() {
           </div>
 
           <h3 className="mb-1.5 text-xl font-medium tracking-[-0.035em] text-[#f2efe9]">
-            Active Teleprompter.
+            Active Teleprompter
           </h3>
-          <p className="text-sm leading-6 text-[#a8a6a0]">
+          <p className="text-[15px] leading-6 text-[#c4c1ba]">
             Your script scrolls as you record. Keep eyes locked on the lens with
             live highlights and safe-zone framing guides.
           </p>
@@ -521,9 +521,9 @@ export function FeaturesShowcase() {
             <div className="flex flex-col justify-between gap-5">
               <div>
                 <h3 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-[28px] md:leading-[1.14]">
-                  Review, manage &amp; export.
+                  Organised Library
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-[#a8a6a0]">
+                <p className="mt-3 text-[15px] leading-6 text-[#c4c1ba]">
                   Every recording automatically tagged by Dual, Single, or
                   Front/Back with resolution and timestamps—ready for instant
                   watermark-free sharing.
@@ -685,7 +685,7 @@ function BentoCard({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(360px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),#f2efe90b,transparent)]"
       />
       <div
-        className={`${micro} relative mb-5 flex items-center justify-between gap-2 text-[#a8a6a0]`}
+        className={`${micro} relative mb-5 flex items-center justify-between gap-2 text-[#9b9890]`}
       >
         <span>{tag}</span>
         <div className="flex items-center gap-2">

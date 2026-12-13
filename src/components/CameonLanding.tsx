@@ -61,51 +61,47 @@ const PLANS = [
   {
     name: 'Weekly',
     price: '$3.99',
-    period: '/ Week',
+    period: 'per week',
     badge: '3 Days free',
     badgeTone: 'green',
-    caption: '3 Days free, then $3.99 / Week.',
-    subprice: '3 Days free trial',
-    features: [
-      'Portrait & landscape in one take',
-      'Voice-synced teleprompter',
-      'Dual Lens, 4K & more',
-    ],
+    subnote: '3-day free trial, then $3.99/week.',
     cta: 'Try free & subscribe',
     featured: false,
   },
   {
     name: 'Monthly',
     price: '$7.99',
-    period: '/ Month',
-    badge: 'Popular',
-    badgeTone: 'blue',
-    caption: 'Flexible month-to-month creative access.',
-    subprice: '$1.84/Week',
-    features: [
-      'Portrait & landscape in one take',
-      'Voice-synced teleprompter',
-      'Dual Lens, 4K & more',
-    ],
+    period: 'per month',
+    badge: null,
+    badgeTone: null,
+    subnote: 'Flexible month-to-month access.',
     cta: 'Subscribe Monthly',
     featured: false,
   },
   {
     name: 'Yearly',
     price: '$24.99',
-    period: '/ Year',
-    badge: 'Best Offer',
+    period: '$2.08/month, billed yearly',
+    badge: 'Save 74%',
     badgeTone: 'red',
-    caption: 'Save 88% compared to weekly billing.',
-    subprice: '$0.48/Week',
-    features: [
-      'Portrait & landscape in one take',
-      'Voice-synced teleprompter',
-      'Dual Lens, 4K & more',
-    ],
+    subnote: 'Save 74% compared to 12 months of Monthly.',
     cta: 'Try free & subscribe',
     featured: true,
   },
+] as const;
+
+const SHARED_PRO_FEATURES = [
+  'Portrait & landscape in one take',
+  'Voice-synced teleprompter',
+  'Dual Lens, 4K 60fps & more',
+  'No watermarks',
+] as const;
+
+const TRUST_ITEMS = [
+  '4K / 60 FPS',
+  'Dual Capture',
+  'No Watermarks',
+  'Native iOS',
 ] as const;
 
 export function CameonLanding() {
@@ -154,10 +150,10 @@ export function CameonLanding() {
       </header>
 
       <main>
-        <section className="relative mx-auto max-w-[1328px] px-6 pb-16 pt-12 lg:px-10 lg:pb-20 lg:pt-16">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <section className="relative mx-auto max-w-[1328px] px-6 pb-10 pt-10 lg:px-10 lg:pb-12 lg:pt-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-8">
             <div className="relative z-10">
-              <div className={`${micro} mb-7 flex items-center gap-2.5 text-[#c6c3bd]`}>
+              <div className={`${micro} mb-6 flex items-center gap-2.5 text-[#c6c3bd]`}>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#e63946] motion-safe:animate-[record-pulse_2.5s_ease-in-out_infinite]" />
                 ONE CAMERA. EVERY FORMAT.
               </div>
@@ -169,7 +165,7 @@ export function CameonLanding() {
                   <span
                     aria-hidden="true"
                     key={line}
-                    className={`block overflow-hidden pb-1 ${i === 2 ? 'text-[#a8a6a0]' : ''}`}
+                    className={`block overflow-hidden pb-1 ${i === 2 ? 'text-[#b5b2ac]' : ''}`}
                   >
                     <span
                       className="block motion-safe:animate-[type-enter_1.1s_cubic-bezier(.16,1,.3,1)_both]"
@@ -183,25 +179,42 @@ export function CameonLanding() {
                   </span>
                 ))}
               </h1>
-              <p className="mt-7 max-w-[390px] text-base leading-7 text-[#a8a6a0]">
-                Your best moments don’t happen twice. Capture 9:16 and 16:9 at
-                the same time. Two cameras. Zero watermarks. All you.
+              <p className="mt-6 max-w-[440px] text-[17px] leading-7 text-[#c8c5be]">
+                Record portrait and landscape videos simultaneously. Create for
+                YouTube, Instagram and TikTok without filming twice.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <StoreButton os="iOS" href={APP_STORE_URL} />
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <StoreButton os="iOS" large href={APP_STORE_URL} />
                 {/* Google Play didn't launch yet — uncomment when live
                 <StoreButton os="Android" href={PLAY_STORE_URL} />
                 */}
               </div>
+              <p className="mt-3.5 flex items-center gap-2 text-xs font-medium tracking-[0.02em] text-[#c8c5be]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                Free to start · No watermarks.
+              </p>
             </div>
 
             <HeroPhoneMockup />
+          </div>
+
+          {/* Compact Trust Strip */}
+          <div className="mt-10 grid grid-cols-2 gap-3 border-y border-[#2d2d2b] py-4 sm:grid-cols-4">
+            {TRUST_ITEMS.map((item) => (
+              <div
+                key={item}
+                className="flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#c8c5be]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
         </section>
 
         <section
           aria-label="One moment. Every perspective."
-          className="relative mb-20 overflow-hidden py-10 md:py-16"
+          className="relative mb-12 overflow-hidden py-8 md:py-11"
         >
           <div
             aria-hidden="true"
@@ -213,37 +226,50 @@ export function CameonLanding() {
           >
             <span>One moment.</span>
             <span className="text-[#a8a6a0]">Every perspective.</span>
-            <span
-              aria-hidden="true"
-              className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e63946] text-[#e63946] md:h-16 md:w-16"
-            >
-              <Icon
-                name="arrow"
-                className="!h-6 !w-6 -rotate-45 md:!h-9 md:!w-9"
-              />
-            </span>
           </div>
-          <p className={`${micro} relative mt-5 text-center text-[#a8a6a0]`}>
+          <p className={`${micro} relative mt-4 text-center text-[#a8a6a0]`}>
             STAY IN THE MOMENT. NOT IN THE SETTINGS.
           </p>
         </section>
 
         <FeaturesShowcase />
 
+        {/* Conversion CTA after Features */}
+        <section
+          aria-label="Start creating with Cameon"
+          className="mx-auto max-w-[1328px] px-6 pb-8 pt-2 lg:px-10"
+        >
+          <div className="flex flex-col items-start justify-between gap-7 rounded-2xl border border-[#3a3936] bg-[#232323] p-7 md:flex-row md:items-center md:p-10">
+            <div>
+              <h2 className="text-3xl font-medium tracking-[-0.05em] text-[#f2efe9] md:text-[38px]">
+                Your next video needs only one take.
+              </h2>
+              <p className="mt-2.5 text-base text-[#c8c5be]">
+                Start creating with Cameon for free.
+              </p>
+            </div>
+            <div className="flex flex-col items-start md:items-end">
+              <StoreButton os="iOS" large href={APP_STORE_URL} />
+              <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.11em] text-[#c8c5be]">
+                Free HD recording · No watermarks
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section
           id="pricing"
-          className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-22 lg:px-10"
+          className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-16 lg:px-10"
         >
-          <div className="mb-11 text-center">
-            <p className={`${micro} mb-4 text-[#a8a6a0]`}>
+          <div className="mb-10 text-center">
+            <p className={`${micro} mb-3 text-[#a8a6a0]`}>
               02 / TRY FREE. CREATE MORE.
             </p>
             <h2 className="text-3xl font-medium leading-tight tracking-[-0.05em] md:text-[42px]">
               Try free. Create more.
             </h2>
-            <p className="mt-4 text-sm text-[#a8a6a0]">
-              Portrait &amp; landscape in one take · Voice-synced teleprompter ·
-              Dual Lens, 4K &amp; more.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#c8c5be]">
+              Start with <span className="font-semibold text-white">Free HD recording</span> and zero watermarks. Upgrade anytime for 4K 60fps &amp; Pro tools.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -252,54 +278,37 @@ export function CameonLanding() {
                 key={plan.name}
                 className={`group relative flex min-w-0 flex-col rounded-2xl border bg-[#232323] p-6 transition-[background-color,border-color,box-shadow] duration-500 hover:bg-[#292927] hover:shadow-[0_20px_55px_#0003] ${plan.featured ? 'border-[#e63946]/80 hover:shadow-[0_16px_60px_#e6394612]' : 'border-[#373735] hover:border-[#777268]'}`}
               >
-                <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-base font-medium">{plan.name}</h3>
-                  <span
-                    className={`${micro} flex items-center gap-1.5 rounded-full px-2.5 py-1 ${
-                      plan.badgeTone === 'green'
-                        ? 'bg-[#2a9d62]/15 text-[#7be0ab]'
-                        : plan.badgeTone === 'blue'
-                          ? 'bg-[#3b82f6]/15 text-[#93c5fd]'
+                  {plan.badge && (
+                    <span
+                      className={`${micro} flex items-center gap-1.5 rounded-full px-2.5 py-1 ${
+                        plan.badgeTone === 'green'
+                          ? 'bg-[#2a9d62]/15 text-[#7be0ab]'
                           : 'bg-[#e63946]/15 text-[#ff8790]'
-                    }`}
-                  >
-                    {plan.featured && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                    )}
-                    {plan.badge}
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-medium tracking-[-0.06em]">
-                      {plan.price}
+                      }`}
+                    >
+                      {plan.featured && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                      )}
+                      {plan.badge}
                     </span>
-                    <span className="text-sm text-[#a8a6a0]">{plan.period}</span>
-                  </div>
-                  <span className="font-mono text-xs text-[#a8a6a0]">
-                    {plan.subprice}
+                  )}
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-4xl font-medium tracking-[-0.06em]">
+                    {plan.price}
                   </span>
+                  <span className="text-sm text-[#c8c5be]">{plan.period}</span>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#a8a6a0]">
-                  {plan.caption}
+                  {plan.subnote}
                 </p>
-                <div className="my-6 h-px bg-[#393937]" />
-                <ul className="mb-8 space-y-4">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex gap-2 text-sm text-[#ccc8c0]"
-                    >
-                      <Icon name="check" className="!h-4 !w-4" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
                 <a
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${button} mt-auto flex w-full items-center justify-center gap-3 rounded-full border px-4 py-2 text-sm font-semibold ${plan.featured ? 'border-[#f2efe9] bg-[#f2efe9] text-[#1a1a1a] hover:bg-white' : 'border-[#4b4b47] hover:bg-[#30302e]'}`}
+                  className={`${button} mt-6 flex w-full items-center justify-center gap-3 rounded-full border px-4 py-2 text-sm font-semibold ${plan.featured ? 'border-[#f2efe9] bg-[#f2efe9] text-[#1a1a1a] hover:bg-white' : 'border-[#4b4b47] hover:bg-[#30302e]'}`}
                 >
                   {plan.cta}
                   <Icon name="arrow" className="!h-4 !w-4" />
@@ -307,14 +316,25 @@ export function CameonLanding() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-center font-mono text-xs text-[#a8a6a0]">
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-2xl border border-[#32322f] bg-[#1e1e1d] px-5 py-4 text-sm text-[#c8c5be]">
+            <span className={`${micro} text-[#a8a6a0]`}>ALL PRO PLANS INCLUDE:</span>
+            {SHARED_PRO_FEATURES.map((feature) => (
+              <span key={feature} className="flex items-center gap-2">
+                <Icon name="check" className="!h-4 !w-4 text-[#e63946]" />
+                {feature}
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-5 text-center font-mono text-xs text-[#a8a6a0]">
             3 DAYS FREE ON WEEKLY, THEN $3.99 / WEEK · CANCEL ANYTIME IN APP STORE SETTINGS
           </p>
         </section>
 
         <section
           id="faq"
-          className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-20 lg:px-10"
+          className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-14 lg:px-10"
         >
           <div className="mb-10">
             <p className={`${micro} mb-4 text-[#a8a6a0]`}>
@@ -393,7 +413,7 @@ export function CameonLanding() {
         </section>
       </main>
 
-      <footer className="mx-auto max-w-[1328px] px-6 py-9 lg:px-10">
+      <footer className="mx-auto max-w-[1328px] px-6 pb-24 pt-9 md:pb-9 lg:px-10">
         <div
           aria-hidden="true"
           className="group relative mb-10 overflow-hidden border-b border-[#333] pb-8"
@@ -457,6 +477,30 @@ export function CameonLanding() {
           </div>
         </div>
       </footer>
+
+      {/* Sticky mobile App Store CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#333] bg-[#161615]/95 px-4 py-3 backdrop-blur-xl md:hidden">
+        <div className="mx-auto flex max-w-md items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[#f2efe9]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+              Cameon
+            </p>
+            <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#bcbab4]">
+              Free to start · No watermarks
+            </p>
+          </div>
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-[#f2efe9] px-4 text-xs font-semibold text-[#1a1a1a] shadow-lg active:scale-95"
+          >
+            Download iOS
+            <Icon name="arrow" className="!h-3.5 !w-3.5" />
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
@@ -464,9 +508,11 @@ export function CameonLanding() {
 function StoreButton({
   os,
   href,
+  large = false,
 }: {
   os: 'iOS' | 'Android';
   href: string;
+  large?: boolean;
 }) {
   return (
     <a
@@ -478,12 +524,12 @@ function StoreButton({
           ? 'Download Cameon on the App Store'
           : 'Get Cameon on Google Play'
       }
-      className={`${button} inline-flex h-[52px] min-w-[168px] items-center justify-center gap-2.5 rounded-[10px] border border-[#a6a6a6]/75 bg-black px-4 text-white shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:border-white hover:bg-[#0d0d0d]`}
+      className={`${button} inline-flex items-center justify-center rounded-[11px] border border-[#a6a6a6]/80 bg-black text-white shadow-[0_12px_32px_rgba(0,0,0,0.48)] hover:border-white hover:bg-[#0d0d0d] ${large ? 'h-[62px] min-w-[202px] gap-3 px-5' : 'h-[52px] min-w-[168px] gap-2.5 px-4'}`}
     >
       {os === 'iOS' ? (
         <svg
           viewBox="0 0 24 24"
-          className="h-7 w-7 shrink-0 fill-current"
+          className={`${large ? 'h-8 w-8' : 'h-7 w-7'} shrink-0 fill-current`}
           aria-hidden="true"
         >
           <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
@@ -513,10 +559,14 @@ function StoreButton({
         </svg>
       )}
       <span className="flex flex-col text-left">
-        <span className="text-[10px] font-medium leading-none tracking-[0.02em] text-white/90">
+        <span
+          className={`${large ? 'text-[11px]' : 'text-[10px]'} font-medium leading-none tracking-[0.02em] text-white/90`}
+        >
           {os === 'iOS' ? 'Download on the' : 'GET IT ON'}
         </span>
-        <span className="mt-0.5 text-[18px] font-semibold leading-[1.1] tracking-[-0.02em] text-white">
+        <span
+          className={`${large ? 'text-[21px]' : 'text-[18px]'} mt-0.5 font-semibold leading-[1.1] tracking-[-0.02em] text-white`}
+        >
           {os === 'iOS' ? 'App Store' : 'Google Play'}
         </span>
       </span>

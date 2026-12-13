@@ -27,6 +27,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What resolution and pricing options does Cameon offer for YouTube and Reels?',
     answer:
-      'Try Cameon free with the 3-day trial on Weekly ($3.99/week after trial), or choose Monthly ($7.99/month, $1.84/week) or Yearly ($24.99/year, $0.48/week — Best Offer) for 4K 60fps dual-ratio capture, Dual Lens, and the voice-synced teleprompter.',
+      'Start with Free HD recording and zero watermarks, or unlock 4K 60fps, Dual Lens, and the voice-synced teleprompter with Weekly ($3.99/week with a 3-day free trial), Monthly ($7.99/month), or Yearly ($24.99/year — $2.08/month billed yearly, save 74%).',
   },
 ];
