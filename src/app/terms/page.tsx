@@ -9,7 +9,7 @@ const LAST_UPDATED = 'December 7, 2026';
 export const metadata: Metadata = {
   title: 'Terms of Use',
   description:
-    'Cameon Terms of Use for iOS, Android, and web. Covers creator content ownership, Free Forever, Pro Monthly ($7.99/mo) & Pro Yearly ($59/yr) auto-renewing subscriptions, and App Store terms.',
+    'Cameon Terms of Use for iOS, Android, and web. Covers creator content ownership, Weekly ($3.99/week with 3-day free trial), Monthly ($7.99/month) & Yearly ($24.99/year) auto-renewing subscriptions, and App Store terms.',
   alternates: {
     canonical: '/terms',
   },
@@ -35,15 +35,15 @@ const HIGHLIGHTS = [
   },
   {
     label: 'TRANSPARENT BILLING',
-    title: 'Free Forever. Cancel anytime.',
+    title: '3-day free trial. Cancel anytime.',
     detail:
-      'Pro Monthly ($7.99/mo) and Pro Yearly ($59/yr) renew via Apple App Store or Google Play unless canceled 24 hours before renewal.',
+      'Weekly ($3.99/week after 3-day trial), Monthly ($7.99/month), and Yearly ($24.99/year) renew via Apple App Store or Google Play unless canceled 24 hours before renewal.',
   },
   {
     label: 'ON-DEVICE TOOLS',
-    title: 'Zero watermarks on any tier',
+    title: 'Zero watermarks on any plan',
     detail:
-      'Export clean footage across Free and Pro plans while respecting local privacy, recording, and copyright laws.',
+      'Export clean footage across all plans and trials while respecting local privacy, recording, and copyright laws.',
   },
 ] as const;
 
@@ -80,7 +80,7 @@ const SECTIONS = [
     number: '04',
     title: 'Plans, Subscriptions & Billing',
     paragraphs: [
-      'Cameon offers a Free Forever tier ($0) with 1080p dual-ratio capture, front and back camera recording, and zero watermarks, as well as optional auto-renewing Pro subscriptions: Pro Monthly ($7.99/month) and Pro Yearly ($59/year) unlocking 4K up to 60fps, the voice-tracked teleprompter, and all pro tools.',
+      'Cameon offers auto-renewing subscriptions with full access to portrait & landscape capture in one take, voice-synced teleprompter, Dual Lens, and 4K recording: Weekly ($3.99/week with a 3-day free trial), Monthly ($7.99/month, $1.84/week), and Yearly ($24.99/year, $0.48/week).',
     ],
     bullets: [
       {

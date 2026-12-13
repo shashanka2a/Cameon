@@ -48,83 +48,69 @@ function useMotion() {
   }, []);
 }
 
+const APP_STORE_URL = 'https://apps.apple.com/app/id6844909698';
+// const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.cameon.camera';
+
 const micro = 'font-mono text-xs uppercase tracking-[0.13em]';
 const button =
   'min-h-11 transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] cursor-pointer';
 
 const HERO_LINES = ['Shoot Wide', '& Vertical', 'in One Take'];
 
-const WORKFLOW_STEPS = [
-  ['01', 'Frame your story', 'Pick your ratios and cameras.'],
-  ['02', 'Hit record', 'Be present. We get every angle.'],
-  ['03', 'Post everywhere', 'Export clean. Share your way.'],
-] as const;
-
 const PLANS = [
   {
-    name: 'Free Forever',
-    price: '$0',
-    period: '/ forever',
-    caption: 'Everything you need to hit record.',
+    name: 'Weekly',
+    price: '$3.99',
+    period: '/ Week',
+    badge: '3 Days free',
+    badgeTone: 'green',
+    caption: '3 Days free, then $3.99 / Week.',
+    subprice: '3 Days free trial',
     features: [
-      '1080p dual-ratio capture',
-      'Front + back camera',
-      'Zero watermarks. Always.',
+      'Portrait & landscape in one take',
+      'Voice-synced teleprompter',
+      'Dual Lens, 4K & more',
     ],
-    cta: 'Start creating',
-    pro: false,
+    cta: 'Try free & subscribe',
+    featured: false,
   },
   {
-    name: 'Pro Monthly',
+    name: 'Monthly',
     price: '$7.99',
-    period: '/ month',
-    caption: 'Your whole creative toolkit, month to month.',
+    period: '/ Month',
+    badge: 'Popular',
+    badgeTone: 'blue',
+    caption: 'Flexible month-to-month creative access.',
+    subprice: '$1.84/Week',
     features: [
-      'Everything in Free',
-      '4K capture up to 60fps',
-      'Teleprompter + all pro tools',
+      'Portrait & landscape in one take',
+      'Voice-synced teleprompter',
+      'Dual Lens, 4K & more',
     ],
-    cta: 'Go Pro',
-    pro: false,
+    cta: 'Subscribe Monthly',
+    featured: false,
   },
   {
-    name: 'Pro Yearly',
-    price: '$59',
-    period: '/ year',
-    caption: 'Save 38% billed annually.',
+    name: 'Yearly',
+    price: '$24.99',
+    period: '/ Year',
+    badge: 'Best Offer',
+    badgeTone: 'red',
+    caption: 'Save 88% compared to weekly billing.',
+    subprice: '$0.48/Week',
     features: [
-      'Everything in Pro Monthly',
-      '4K capture up to 60fps',
-      'All future feature updates',
+      'Portrait & landscape in one take',
+      'Voice-synced teleprompter',
+      'Dual Lens, 4K & more',
     ],
-    cta: 'Go Pro Yearly',
-    pro: true,
+    cta: 'Try free & subscribe',
+    featured: true,
   },
 ] as const;
 
 export function CameonLanding() {
   useMotion();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [selectedPlan, setSelectedPlan] = useState('Free Forever');
-  const [download, setDownload] = useState(false);
-  const [platform, setPlatform] = useState<'iOS' | 'Android'>('iOS');
-
-  const openDownload = (
-    plan = 'Free Forever',
-    os: 'iOS' | 'Android' = 'iOS',
-  ) => {
-    setSelectedPlan(plan);
-    setPlatform(os);
-    setDownload(true);
-    window.setTimeout(() => {
-      document.getElementById('download')?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-        block: 'center',
-      });
-    }, 30);
-  };
 
   return (
     <div
@@ -143,7 +129,7 @@ export function CameonLanding() {
         >
           <Logo priority />
           <div className="hidden gap-9 text-sm text-[#bcbab4] md:flex">
-            {['Features', 'Workflow', 'Pricing', 'FAQ'].map((item) => (
+            {['Features', 'Pricing', 'FAQ'].map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -154,15 +140,16 @@ export function CameonLanding() {
               </a>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={() => openDownload()}
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className={`${button} flex items-center gap-3 rounded-full bg-[#f2efe9] px-5 text-sm font-semibold text-[#1a1a1a] hover:bg-white`}
           >
             <span className="h-2 w-2 rounded-full bg-[#e63946]" />
             Get Cameon
             <Icon name="arrow" className="!h-4 !w-4" />
-          </button>
+          </a>
         </nav>
       </header>
 
@@ -200,15 +187,11 @@ export function CameonLanding() {
                 Your best moments don’t happen twice. Capture 9:16 and 16:9 at
                 the same time. Two cameras. Zero watermarks. All you.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <StoreButton
-                  os="iOS"
-                  onClick={() => openDownload('Free Forever', 'iOS')}
-                />
-                <StoreButton
-                  os="Android"
-                  onClick={() => openDownload('Free Forever', 'Android')}
-                />
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <StoreButton os="iOS" href={APP_STORE_URL} />
+                {/* Google Play didn't launch yet — uncomment when live
+                <StoreButton os="Android" href={PLAY_STORE_URL} />
+                */}
               </div>
             </div>
 
@@ -247,69 +230,55 @@ export function CameonLanding() {
 
         <FeaturesShowcase />
 
-        <section id="workflow" className="border-y border-[#333] bg-[#1e1e1d]">
-          <div className="mx-auto grid max-w-[1328px] items-center gap-8 px-6 py-14 lg:grid-cols-[0.95fr_2.05fr] lg:px-10">
-            <div>
-              <p className={`${micro} mb-3 text-[#a8a6a0]`}>02 / THE WORKFLOW</p>
-              <h2 className="text-3xl font-medium tracking-[-0.04em]">
-                Make it. Don’t overthink it.
-              </h2>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {WORKFLOW_STEPS.map(([n, title, copy]) => (
-                <div
-                  key={n}
-                  className="rounded-2xl border border-[#343431] bg-[#232322] p-5 transition-colors duration-300 hover:border-[#55534d]"
-                >
-                  <span className={`${micro} text-[#e63946]`}>{n} —</span>
-                  <h3 className="mb-2 mt-3 text-base font-medium text-[#f2efe9]">
-                    {title}
-                  </h3>
-                  <p className="text-sm leading-6 text-[#a8a6a0]">{copy}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section
           id="pricing"
           className="mx-auto max-w-[1150px] scroll-mt-28 px-6 py-22 lg:px-10"
         >
           <div className="mb-11 text-center">
             <p className={`${micro} mb-4 text-[#a8a6a0]`}>
-              03 / NO FINE PRINT ENERGY
+              02 / TRY FREE. CREATE MORE.
             </p>
             <h2 className="text-3xl font-medium leading-tight tracking-[-0.05em] md:text-[42px]">
-              Creator-first pricing.
+              Try free. Create more.
             </h2>
-            <p className="mt-5 text-sm text-[#a8a6a0]">
-              Your creativity isn’t a subscription treadmill. Pick what works
-              for you.
+            <p className="mt-4 text-sm text-[#a8a6a0]">
+              Portrait &amp; landscape in one take · Voice-synced teleprompter ·
+              Dual Lens, 4K &amp; more.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {PLANS.map((plan) => (
               <article
                 key={plan.name}
-                className={`group relative flex min-w-0 flex-col rounded-2xl border bg-[#232323] p-6 transition-[background-color,border-color,box-shadow] duration-500 hover:bg-[#292927] hover:shadow-[0_20px_55px_#0003] ${plan.pro ? 'border-[#e63946]/80 hover:shadow-[0_16px_60px_#e6394612]' : 'border-[#373735] hover:border-[#777268]'}`}
+                className={`group relative flex min-w-0 flex-col rounded-2xl border bg-[#232323] p-6 transition-[background-color,border-color,box-shadow] duration-500 hover:bg-[#292927] hover:shadow-[0_20px_55px_#0003] ${plan.featured ? 'border-[#e63946]/80 hover:shadow-[0_16px_60px_#e6394612]' : 'border-[#373735] hover:border-[#777268]'}`}
               >
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-base font-medium">{plan.name}</h3>
-                  {plan.pro && (
-                    <span
-                      className={`${micro} flex items-center gap-1.5 rounded bg-[#e63946]/10 px-2 py-1 text-[#ff8790]`}
-                    >
+                  <span
+                    className={`${micro} flex items-center gap-1.5 rounded-full px-2.5 py-1 ${
+                      plan.badgeTone === 'green'
+                        ? 'bg-[#2a9d62]/15 text-[#7be0ab]'
+                        : plan.badgeTone === 'blue'
+                          ? 'bg-[#3b82f6]/15 text-[#93c5fd]'
+                          : 'bg-[#e63946]/15 text-[#ff8790]'
+                    }`}
+                  >
+                    {plan.featured && (
                       <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                      THE SWEET SPOT
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-medium tracking-[-0.06em]">
-                    {plan.price}
+                    )}
+                    {plan.badge}
                   </span>
-                  <span className="text-sm text-[#a8a6a0]">{plan.period}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-medium tracking-[-0.06em]">
+                      {plan.price}
+                    </span>
+                    <span className="text-sm text-[#a8a6a0]">{plan.period}</span>
+                  </div>
+                  <span className="font-mono text-xs text-[#a8a6a0]">
+                    {plan.subprice}
+                  </span>
                 </div>
                 <p className="mt-3 text-sm leading-6 text-[#a8a6a0]">
                   {plan.caption}
@@ -326,17 +295,21 @@ export function CameonLanding() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => openDownload(plan.name)}
-                  className={`${button} mt-auto flex w-full items-center justify-center gap-3 rounded-full border px-4 py-2 text-sm font-semibold ${plan.pro ? 'border-[#f2efe9] bg-[#f2efe9] text-[#1a1a1a] hover:bg-white' : 'border-[#4b4b47] hover:bg-[#30302e]'}`}
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${button} mt-auto flex w-full items-center justify-center gap-3 rounded-full border px-4 py-2 text-sm font-semibold ${plan.featured ? 'border-[#f2efe9] bg-[#f2efe9] text-[#1a1a1a] hover:bg-white' : 'border-[#4b4b47] hover:bg-[#30302e]'}`}
                 >
                   {plan.cta}
                   <Icon name="arrow" className="!h-4 !w-4" />
-                </button>
+                </a>
               </article>
             ))}
           </div>
+          <p className="mt-6 text-center font-mono text-xs text-[#a8a6a0]">
+            3 DAYS FREE ON WEEKLY, THEN $3.99 / WEEK · CANCEL ANYTIME IN APP STORE SETTINGS
+          </p>
         </section>
 
         <section
@@ -345,7 +318,7 @@ export function CameonLanding() {
         >
           <div className="mb-10">
             <p className={`${micro} mb-4 text-[#a8a6a0]`}>
-              04 / QUESTIONS &amp; ANSWERS
+              03 / QUESTIONS &amp; ANSWERS
             </p>
             <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[40px]">
               Built for creators who film everywhere.
@@ -409,25 +382,12 @@ export function CameonLanding() {
               <h2 className="text-3xl font-medium tracking-[-0.05em]">
                 Your next great take starts here.
               </h2>
-              {download && (
-                <p
-                  role="status"
-                  className="mt-3 max-w-lg text-sm leading-6 text-[#ccc8c0]"
-                >
-                  {selectedPlan} for {platform} selected. Cameon is coming soon
-                  — store downloads and purchases aren’t live in this preview.
-                </p>
-              )}
             </div>
-            <div className="flex flex-wrap gap-3">
-              <StoreButton
-                os="iOS"
-                onClick={() => openDownload(selectedPlan, 'iOS')}
-              />
-              <StoreButton
-                os="Android"
-                onClick={() => openDownload(selectedPlan, 'Android')}
-              />
+            <div className="flex flex-wrap items-center gap-3">
+              <StoreButton os="iOS" href={APP_STORE_URL} />
+              {/* Google Play didn't launch yet — uncomment when live
+              <StoreButton os="Android" href={PLAY_STORE_URL} />
+              */}
             </div>
           </div>
         </section>
@@ -503,26 +463,63 @@ export function CameonLanding() {
 
 function StoreButton({
   os,
-  onClick,
+  href,
 }: {
   os: 'iOS' | 'Android';
-  onClick: () => void;
+  href: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`${button} flex min-w-36 items-center justify-center gap-2.5 rounded-lg border border-[#55534d] bg-[#f2efe9] px-4 py-2 text-[#1a1a1a] hover:bg-white`}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={
+        os === 'iOS'
+          ? 'Download Cameon on the App Store'
+          : 'Get Cameon on Google Play'
+      }
+      className={`${button} inline-flex h-[52px] min-w-[168px] items-center justify-center gap-2.5 rounded-[10px] border border-[#a6a6a6]/75 bg-black px-4 text-white shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:border-white hover:bg-[#0d0d0d]`}
     >
-      <Icon name={os === 'iOS' ? 'apple' : 'play'} className="!h-6 !w-6" />
-      <span className="text-left">
-        <span className="block text-xs leading-4">
+      {os === 'iOS' ? (
+        <svg
+          viewBox="0 0 24 24"
+          className="h-7 w-7 shrink-0 fill-current"
+          aria-hidden="true"
+        >
+          <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 24 24"
+          className="h-6 w-6 shrink-0"
+          aria-hidden="true"
+        >
+          <path
+            fill="#4285F4"
+            d="M3.61 1.814A1.45 1.45 0 0 0 3.2 2.84v18.32c0 .41.15.77.41 1.03l.06.05 10.26-10.26v-.24L3.67 1.76l-.06.054Z"
+          />
+          <path
+            fill="#34A853"
+            d="m17.35 15.4-3.42-3.42v-.24l3.42-3.42.08.045 4.05 2.3c1.16.66 1.16 1.74 0 2.4l-4.05 2.3-.08.035Z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M17.43 15.365 13.93 11.86 3.61 22.19c.38.4 1.01.45 1.72.05l12.1-6.875Z"
+          />
+          <path
+            fill="#EA4335"
+            d="M17.43 8.355 5.33 1.48c-.71-.4-1.34-.35-1.72.05L13.93 11.86l3.5-3.505Z"
+          />
+        </svg>
+      )}
+      <span className="flex flex-col text-left">
+        <span className="text-[10px] font-medium leading-none tracking-[0.02em] text-white/90">
           {os === 'iOS' ? 'Download on the' : 'GET IT ON'}
         </span>
-        <span className="block text-base font-semibold leading-5">
+        <span className="mt-0.5 text-[18px] font-semibold leading-[1.1] tracking-[-0.02em] text-white">
           {os === 'iOS' ? 'App Store' : 'Google Play'}
         </span>
       </span>
-    </button>
+    </a>
   );
 }

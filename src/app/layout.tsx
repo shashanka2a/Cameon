@@ -58,10 +58,10 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: '/images/cameon-logo.jpg',
-        width: 1024,
-        height: 1024,
-        alt: 'Cameon chameleon camera lens logo',
+        url: '/images/logo.png',
+        width: 1254,
+        height: 1254,
+        alt: 'Cameon dual-lens chameleon logo',
       },
     ],
   },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/images/cameon-logo.jpg'],
+    images: ['/images/logo.png'],
   },
   icons: {
     icon: [

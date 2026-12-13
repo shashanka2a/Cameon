@@ -31,7 +31,7 @@ const SUPPORT_FAQS = [
     id: 'restore-purchases',
     question: 'How do I restore purchases?',
     answer:
-      'Make sure your device is signed in with the same Apple ID (or Google account) used for your original purchase. Open Cameon, go to the Plans tab, and tap Restore Purchases. Your Pro Monthly or Pro Yearly access will unlock automatically without charging you again.',
+      'Make sure your device is signed in with the same Apple ID (or Google account) used for your original purchase. Open Cameon, open Plans, and tap Restore Purchases. Your Weekly, Monthly, or Yearly subscription access will unlock automatically without charging you again.',
   },
   {
     id: 'cancel-subscription',
@@ -49,7 +49,7 @@ const SUPPORT_FAQS = [
     id: 'where-videos-saved',
     question: 'Where are my videos saved and do exports have watermarks?',
     answer:
-      'All recordings are processed locally and saved directly to your device Photos library when you export. Every export—including 9:16 vertical, 16:9 widescreen, and stitched takes—is 100% watermark-free on all plans, including Free Forever.',
+      'All recordings are processed locally and saved directly to your device Photos library when you export. Every export—including 9:16 vertical, 16:9 widescreen, and stitched takes—is 100% watermark-free across all plans and during your 3-day free trial.',
   },
   {
     id: 'permissions-issue',

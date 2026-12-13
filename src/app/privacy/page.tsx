@@ -84,7 +84,7 @@ const SECTIONS = [
     number: '03',
     title: 'In-App Purchases & Subscriptions',
     paragraphs: [
-      'Cameon offers a Free Forever tier ($0) as well as optional paid upgrades: Pro Monthly ($7.99/month) and Pro Yearly ($59/year). All transactions are processed directly by Apple (App Store) or Google (Google Play).',
+      'Cameon offers a 3-day free trial on the Weekly plan ($3.99/week after trial), as well as Monthly ($7.99/month) and Yearly ($24.99/year) subscriptions. All transactions are processed directly by Apple (App Store) or Google (Google Play).',
       'We never receive or store your payment card number, billing address, or Apple/Google account credentials. We receive only non-sensitive transaction receipts or subscription status tokens required to verify and restore your Pro entitlement.',
     ],
   },

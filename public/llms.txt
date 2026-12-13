@@ -12,10 +12,10 @@
 - **Front & Back Dual Camera Recording**: Record both front and back cameras in sync using Picture-in-Picture (PiP), Split Screen, or Diagonal layouts.
 - **Voice-Tracked Teleprompter**: Built-in teleprompter that follows your voice pacing with configurable frame safe zones.
 - **Retake & Stitch**: Re-record missed lines and stitch good takes directly inside the camera without external editing.
-- **4K 60fps & Zero Watermarks**: Clean exports with no watermarks on any tier, including Free Forever.
+- **4K 60fps & Zero Watermarks**: Clean exports with no watermarks across all plans and the 3-day free trial.
 
 ## Pricing
 
-- **Free Forever ($0)**: 1080p dual-ratio capture, front + back camera, zero watermarks.
-- **Pro Monthly ($7.99 / month)**: Everything in Free, 4K capture up to 60fps, voice-tracked teleprompter, and all pro tools.
-- **Pro Yearly ($59 / year)**: Everything in Pro Monthly plus all future feature updates, saving 38% billed annually.
+- **Weekly ($3.99 / Week)**: 3 Days free trial, then $3.99 / Week. Includes portrait & landscape in one take, voice-synced teleprompter, Dual Lens, 4K & more.
+- **Monthly ($7.99 / Month · Popular)**: $1.84 / Week equivalent with full access to all Dual Lens, 4K, and teleprompter features.
+- **Yearly ($24.99 / Year · Best Offer)**: $0.48 / Week equivalent with full access to all features and future updates.

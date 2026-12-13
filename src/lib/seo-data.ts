@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Is Cameon a no watermark dual camera app?',
     answer:
-      'Yes. Every export is completely watermark-free across all plans, including the Free Forever tier.',
+      'Yes. Every export is completely watermark-free across all Cameon plans, including during your 3-day free trial.',
   },
   {
     question: 'How does the voice teleprompter camera work?',
@@ -27,6 +27,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What resolution and pricing options does Cameon offer for YouTube and Reels?',
     answer:
-    'Free Forever ($0) includes 1080p dual-ratio capture and front + back recording. Pro Monthly ($7.99/month) and Pro Yearly ($59/year) unlock 4K capture up to 60fps, the voice teleprompter, and all pro tools.',
+      'Try Cameon free with the 3-day trial on Weekly ($3.99/week after trial), or choose Monthly ($7.99/month, $1.84/week) or Yearly ($24.99/year, $0.48/week — Best Offer) for 4K 60fps dual-ratio capture, Dual Lens, and the voice-synced teleprompter.',
   },
 ];

@@ -13,9 +13,9 @@ const structuredData = {
       url: siteUrl,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/images/cameon-logo.jpg`,
-        width: 1024,
-        height: 1024,
+        url: `${siteUrl}/images/logo.png`,
+        width: 1254,
+        height: 1254,
       },
       sameAs: [
         'https://www.instagram.com/cameon_app',
@@ -40,7 +40,8 @@ const structuredData = {
       description:
         'Dual camera and dual orientation video recorder that captures 9:16 vertical for Reels and Shorts alongside 16:9 widescreen for YouTube in one take with zero watermarks.',
       url: siteUrl,
-      image: `${siteUrl}/images/cameon-logo.jpg`,
+      downloadUrl: 'https://apps.apple.com/app/id6844909698',
+      image: `${siteUrl}/images/logo.png`,
       publisher: { '@id': `${siteUrl}/#organization` },
       featureList: [
         'Simultaneous 9:16 vertical and 16:9 horizontal dual-ratio capture',
@@ -52,27 +53,27 @@ const structuredData = {
       offers: [
         {
           '@type': 'Offer',
-          name: 'Free Forever',
-          price: '0',
+          name: 'Weekly',
+          price: '3.99',
           priceCurrency: 'USD',
           description:
-            '1080p dual-ratio capture, front and back camera recording, and zero watermarks.',
+            '3 Days free trial, then $3.99/week. Portrait & landscape in one take, voice-synced teleprompter, Dual Lens, 4K & more.',
         },
         {
           '@type': 'Offer',
-          name: 'Pro Monthly',
+          name: 'Monthly',
           price: '7.99',
           priceCurrency: 'USD',
           description:
-          '4K capture up to 60fps, voice-tracked teleprompter, and all pro creator tools billed monthly.',
+            'Popular monthly plan ($1.84/week). Portrait & landscape in one take, voice-synced teleprompter, Dual Lens, 4K & more.',
         },
         {
           '@type': 'Offer',
-          name: 'Pro Yearly',
-          price: '59',
+          name: 'Yearly',
+          price: '24.99',
           priceCurrency: 'USD',
           description:
-          'Full Pro toolkit and all future feature updates billed annually.',
+            'Best Offer yearly plan ($0.48/week). Full access to Dual Lens, 4K 60fps, voice-synced teleprompter, and all updates.',
         },
       ],
     },

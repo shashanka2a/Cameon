@@ -24,7 +24,7 @@ export function Logo({
         <Icon name="camera" className="!h-9 !w-9" />
       ) : (
         <Image
-          src="/images/cameon-logo.jpg"
+          src="/images/logo.png"
           alt="Cameon logo"
           width={large ? 56 : 44}
           height={large ? 56 : 44}
