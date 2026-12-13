@@ -4,12 +4,12 @@ import { Icon } from '@/components/Icons';
 import { Logo } from '@/components/Logo';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const SUPPORT_EMAIL = 'support@cameon.app';
+const SUPPORT_EMAIL = 'jagannathamshashank@gmail.com';
 
 export const metadata: Metadata = {
   title: 'Support',
   description:
-    'Get help with Cameon — Dual Camera App. Contact support@cameon.app and find answers on restoring purchases, canceling subscriptions, and supported iPhone models for front and back recording.',
+    'Get help with Cameon — Dual Camera App. Contact jagannathamshashank@gmail.com and find answers on restoring purchases, canceling subscriptions, and supported iPhone models for front and back recording.',
   alternates: {
     canonical: '/support',
   },

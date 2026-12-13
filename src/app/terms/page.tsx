@@ -130,7 +130,7 @@ const SECTIONS = [
     title: 'Changes & Contact Information',
     paragraphs: [
       'We may update these Terms from time to time. Continued use of Cameon after updated Terms are posted constitutes acceptance of the revised Terms.',
-      'Questions about these Terms or your Cameon subscription? Contact us at support@cameon.app.',
+      'Questions about these Terms or your Cameon subscription? Contact us at jagannathamshashank@gmail.com.',
     ],
   },
 ] as const;
@@ -245,8 +245,8 @@ export default function TermsPage() {
             <Link href="/privacy" className="hover:text-white">
               Privacy Policy
             </Link>
-            <a href="mailto:support@cameon.app" className="hover:text-white">
-              support@cameon.app
+            <a href="mailto:jagannathamshashank@gmail.com" className="hover:text-white">
+              jagannathamshashank@gmail.com
             </a>
           </div>
         </div>

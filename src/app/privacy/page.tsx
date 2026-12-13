@@ -129,7 +129,7 @@ const SECTIONS = [
     title: 'Policy Updates & Contact Us',
     paragraphs: [
       'We may update this Privacy Policy from time to time to reflect new features or legal requirements. When we make material changes, we will update the “Last Updated” date at the top of this page and provide notice in the app where required.',
-      'For any privacy questions, data access/deletion requests, or App Store / Google Play compliance inquiries, please contact us at privacy@cameon.app.',
+      'For any privacy questions, data access/deletion requests, or App Store / Google Play compliance inquiries, please contact us at jagannathamshashank@gmail.com.',
     ],
   },
 ] as const;
@@ -245,10 +245,10 @@ export default function PrivacyPolicyPage() {
               Terms of Use
             </Link>
             <a
-              href="mailto:privacy@cameon.app"
+              href="mailto:jagannathamshashank@gmail.com"
               className="hover:text-white"
             >
-              privacy@cameon.app
+              jagannathamshashank@gmail.com
             </a>
           </div>
         </div>
