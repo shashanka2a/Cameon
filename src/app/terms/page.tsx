@@ -2,28 +2,45 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { Logo } from '@/components/Logo';
+import {
+  buildBreadcrumbNode,
+  buildPageMetadata,
+  buildWebPageNode,
+  SITE_NAME,
+} from '@/lib/seo-data';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const LAST_UPDATED = 'December 7, 2026';
+const LAST_UPDATED = 'December 19, 2026';
 
-export const metadata: Metadata = {
-  title: 'Terms of Use',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms of Use | Cameon',
   description:
-    'Cameon Terms of Use for iOS, Android, and web. Covers creator content ownership, Weekly ($3.99/week with 3-day free trial), Monthly ($7.99/month) & Yearly ($24.99/year) auto-renewing subscriptions, and App Store terms.',
-  alternates: {
-    canonical: '/terms',
-  },
-  openGraph: {
-    type: 'website',
-    url: `${siteUrl}/terms`,
-    title: 'Terms of Use | Cameon',
-    description:
-      'You own 100% of what you film. Clear, creator-first terms and App Store / Google Play subscription disclosures for Cameon.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    'Cameon Terms of Use for iPhone, iPad, and web. Covers creator content ownership, Free HD starter access, Weekly ($3.99/week with 3-day free trial), Monthly ($7.99/month) & Yearly ($24.99/year) subscriptions.',
+  path: '/terms',
+  ogTitle: 'Terms of Use | Cameon',
+  ogDescription:
+    'You own 100% of what you film. Plain-language terms and Apple App Store subscription disclosures for Cameon.',
+});
+
+const termsBreadcrumb = buildBreadcrumbNode(
+  [
+    { name: SITE_NAME, path: '/' },
+    { name: 'Terms of Use', path: '/terms' },
+  ],
+  '/terms',
+);
+
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildWebPageNode({
+      path: '/terms',
+      name: 'Terms of Use | Cameon',
+      description:
+        'Terms of Use for Cameon covering creator content ownership and App Store auto-renewing subscriptions.',
+      breadcrumbId: termsBreadcrumb['@id'],
+    }),
+    termsBreadcrumb,
+  ],
 };
 
 const HIGHLIGHTS = [
@@ -53,7 +70,7 @@ const SECTIONS = [
     number: '01',
     title: 'Acceptance of These Terms',
     paragraphs: [
-      'By downloading, installing, or using the Cameon mobile application on iOS or Android, or visiting cameon.app (collectively, the “Service”), you agree to be bound by these Terms of Use (“Terms”) and our Privacy Policy.',
+      'By downloading, installing, or using the Cameon mobile application on iPhone or iPad, or visiting cameon.shashank.store (collectively, the “Service”), you agree to be bound by these Terms of Use (“Terms”) and our Privacy Policy.',
       'If you do not agree to these Terms, do not access or use the Service. You must be at least 13 years old (or the minimum age of digital consent in your jurisdiction) to use Cameon.',
     ],
   },
@@ -138,6 +155,10 @@ const SECTIONS = [
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-[#1a1a1a] font-sans text-[#f2efe9] selection:bg-[#e63946] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(termsSchema) }}
+      />
       <header className="sticky top-0 z-40 border-b border-[#333] bg-[#1a1a1a]/95 backdrop-blur-xl">
         <nav
           className="mx-auto flex h-21 max-w-[1328px] items-center justify-between px-6 lg:px-10"

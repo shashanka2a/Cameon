@@ -2,28 +2,46 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { Logo } from '@/components/Logo';
+import {
+  buildBreadcrumbNode,
+  buildPageMetadata,
+  buildWebPageNode,
+  SITE_NAME,
+  SUPPORT_EMAIL,
+} from '@/lib/seo-data';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const LAST_UPDATED = 'December 3, 2026';
+const LAST_UPDATED = 'December 19, 2026';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy | Cameon',
   description:
-    'Cameon Privacy Policy for iOS, Android, and web. Learn how Cameon handles camera, microphone, photo library permissions, on-device processing, and App Store / Google Play purchases.',
-  alternates: {
-    canonical: '/privacy',
-  },
-  openGraph: {
-    type: 'website',
-    url: `${siteUrl}/privacy`,
-    title: 'Privacy Policy | Cameon',
-    description:
-      'On-device dual-camera recording with zero video uploads, no third-party ad tracking, and clear App Store & Google Play privacy disclosures.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+    'Cameon Privacy Policy for iPhone, iPad, and web. Learn how Cameon processes camera, microphone, and photo library access locally on-device with no account required.',
+  path: '/privacy',
+  ogTitle: 'Privacy Policy | Cameon',
+  ogDescription:
+    'On-device dual-camera recording with zero video uploads, no third-party ad tracking, and clear Apple App Store privacy disclosures.',
+});
+
+const privacyBreadcrumb = buildBreadcrumbNode(
+  [
+    { name: SITE_NAME, path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ],
+  '/privacy',
+);
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildWebPageNode({
+      path: '/privacy',
+      name: 'Privacy Policy | Cameon',
+      description:
+        'Privacy Policy explaining on-device video capture, voice teleprompter audio handling, and App Store purchase disclosures for Cameon.',
+      breadcrumbId: privacyBreadcrumb['@id'],
+    }),
+    privacyBreadcrumb,
+  ],
 };
 
 const HIGHLIGHTS = [
@@ -53,7 +71,7 @@ const SECTIONS = [
     number: '01',
     title: 'Who We Are & Scope',
     paragraphs: [
-      'This Privacy Policy explains how Cameon (“we”, “us”, or “our”) handles information when you use the Cameon mobile application on iOS and Android and visit our website at cameon.app (collectively, the “Service”).',
+      'This Privacy Policy explains how Cameon (“we”, “us”, or “our”) handles information when you use the Cameon mobile application on iPhone and iPad and visit our website at cameon.shashank.store (collectively, the “Service”).',
       'Cameon is built on a privacy-by-design architecture: you do not need to create an account to record dual-ratio or dual-camera video, and your creative media remains under your direct control on your device.',
     ],
   },
@@ -93,7 +111,7 @@ const SECTIONS = [
     number: '04',
     title: 'Website Information & Support Communications',
     paragraphs: [
-      'When you browse cameon.app, standard web server logs (such as IP address, browser type, and requested URL) may be temporarily processed by our hosting infrastructure strictly to deliver pages securely and prevent abuse.',
+      'When you browse cameon.shashank.store, standard web server logs (such as IP address, browser type, and requested URL) may be temporarily processed by our hosting infrastructure strictly to deliver pages securely and prevent abuse.',
       'If you email us for support or privacy inquiries, we use your email address and message contents solely to respond to and resolve your request.',
     ],
   },
@@ -129,7 +147,9 @@ const SECTIONS = [
     title: 'Policy Updates & Contact Us',
     paragraphs: [
       'We may update this Privacy Policy from time to time to reflect new features or legal requirements. When we make material changes, we will update the “Last Updated” date at the top of this page and provide notice in the app where required.',
-      'For any privacy questions, data access/deletion requests, or App Store / Google Play compliance inquiries, please contact us at jagannathamshashank@gmail.com.',
+      'For any privacy questions, data access/deletion requests, or App Store compliance inquiries, please contact us at ' +
+        SUPPORT_EMAIL +
+        '.',
     ],
   },
 ] as const;
@@ -137,6 +157,10 @@ const SECTIONS = [
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-[#1a1a1a] font-sans text-[#f2efe9] selection:bg-[#e63946] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema) }}
+      />
       <header className="sticky top-0 z-40 border-b border-[#333] bg-[#1a1a1a]/95 backdrop-blur-xl">
         <nav
           className="mx-auto flex h-21 max-w-[1328px] items-center justify-between px-6 lg:px-10"

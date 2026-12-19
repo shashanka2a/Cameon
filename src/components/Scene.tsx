@@ -10,10 +10,12 @@ export function Scene({
   className = '',
   priority = false,
   sizes = '(max-width: 1024px) 100vw, 700px',
+  decorative = false,
 }: {
   className?: string;
   priority?: boolean;
   sizes?: string;
+  decorative?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -23,8 +25,9 @@ export function Scene({
         viewBox="0 0 800 500"
         preserveAspectRatio="xMidYMid slice"
         className={`h-full w-full ${className}`}
-        role="img"
-        aria-label="Mountain landscape under a warm sunset"
+        role={decorative ? undefined : 'img'}
+        aria-hidden={decorative ? true : undefined}
+        aria-label={decorative ? undefined : 'Mountain landscape under sunset light'}
       >
         <defs>
           <linearGradient id="sky" x2="0" y2="1">
@@ -52,10 +55,12 @@ export function Scene({
   return (
     <Image
       src={SCENE_IMAGE_URL}
-      alt="Sunlight falling over dramatic alpine peaks"
+      alt={decorative ? '' : 'Sunlight over mountain peaks previewed inside Cameon'}
+      aria-hidden={decorative ? true : undefined}
       fill
       sizes={sizes}
       priority={priority}
+      loading={priority ? undefined : 'lazy'}
       className={`object-cover ${className}`}
       onError={() => setFailed(true)}
     />

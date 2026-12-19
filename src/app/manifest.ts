@@ -2,14 +2,14 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Cameon — One Camera. Every Format.',
+    name: 'Cameon — Dual Camera & Dual Format Video Recorder',
     short_name: 'Cameon',
     description:
-      'Capture 9:16 vertical and 16:9 widescreen video simultaneously in one take with zero watermarks.',
+      'Record vertical 9:16 and horizontal 16:9 videos simultaneously on iPhone and iPad. Capture front and back cameras together, shoot up to 4K 60 FPS, and use a voice-synced teleprompter.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#1a1a1a',
-    theme_color: '#1a1a1a',
+    background_color: '#080808',
+    theme_color: '#080808',
     icons: [
       {
         src: '/icon-192.png',

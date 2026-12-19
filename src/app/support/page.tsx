@@ -2,29 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { Logo } from '@/components/Logo';
+import {
+  buildBreadcrumbNode,
+  buildFaqNode,
+  buildPageMetadata,
+  buildWebPageNode,
+  SITE_NAME,
+  SUPPORT_EMAIL,
+} from '@/lib/seo-data';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const SUPPORT_EMAIL = 'jagannathamshashank@gmail.com';
-
-export const metadata: Metadata = {
-  title: 'Support',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Support | Cameon',
   description:
-    'Get help with Cameon — Dual Camera App. Contact jagannathamshashank@gmail.com and find answers on restoring purchases, canceling subscriptions, and supported iPhone models for front and back recording.',
-  alternates: {
-    canonical: '/support',
-  },
-  openGraph: {
-    type: 'website',
-    url: `${siteUrl}/support`,
-    title: 'Support | Cameon',
-    description:
-      'Support, contact details, and troubleshooting FAQs for Cameon on iOS and Android.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    'Get help with Cameon — Dual Camera App for iPhone and iPad. Contact jagannathamshashank@gmail.com and find answers on restoring purchases, canceling subscriptions, and supported devices.',
+  path: '/support',
+  ogTitle: 'Support | Cameon',
+  ogDescription:
+    'Support, contact details, and troubleshooting FAQs for Cameon on iPhone and iPad.',
+});
 
 const SUPPORT_FAQS = [
   {
@@ -59,17 +54,30 @@ const SUPPORT_FAQS = [
   },
 ] as const;
 
+const supportBreadcrumb = buildBreadcrumbNode(
+  [
+    { name: SITE_NAME, path: '/' },
+    { name: 'Support', path: '/support' },
+  ],
+  '/support',
+);
+
 const supportFaqSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: SUPPORT_FAQS.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
+  '@graph': [
+    buildWebPageNode({
+      path: '/support',
+      name: 'Support | Cameon',
+      description:
+        'Support contact details, subscription management guidance, and iPhone/iPad device compatibility FAQs for Cameon.',
+      breadcrumbId: supportBreadcrumb['@id'],
+    }),
+    supportBreadcrumb,
+    buildFaqNode(
+      SUPPORT_FAQS.map(({ question, answer }) => ({ question, answer })),
+      '/support',
+    ),
+  ],
 };
 
 export default function SupportPage() {

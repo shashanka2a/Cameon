@@ -6,7 +6,14 @@ import { Icon } from './Icons';
 import { Logo } from './Logo';
 import { HeroPhoneMockup } from './HeroPhoneMockup';
 import { FeaturesShowcase } from './FeaturesShowcase';
-import { FAQ_ITEMS } from '@/lib/seo-data';
+import { TrackedAppStoreLink } from './TrackedLinks';
+import { trackEvent } from '@/lib/analytics';
+import {
+  APP_STORE_URL,
+  FAQ_ITEMS,
+  FEATURE_LANDING_PAGES,
+  SOCIAL_LINKS,
+} from '@/lib/seo-data';
 
 function useMotion() {
   useEffect(() => {
@@ -16,8 +23,8 @@ function useMotion() {
         entries.forEach((entry) => {
           if (!entry.isIntersecting || reduced.matches) return;
           entry.target.animate(
-            [{ transform: 'translateY(32px)' }, { transform: 'translateY(0)' }],
-            { duration: 950, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' },
+            [{ transform: 'translateY(28px)' }, { transform: 'translateY(0)' }],
+            { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' },
           );
           observer.unobserve(entry.target);
         });
@@ -48,14 +55,11 @@ function useMotion() {
   }, []);
 }
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6844909698';
-// const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=app.cameon.camera';
-
 const micro = 'font-mono text-xs uppercase tracking-[0.13em]';
 const button =
   'min-h-11 transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] cursor-pointer';
 
-const HERO_LINES = ['Shoot Wide', '& Vertical', 'in One Take'];
+const HERO_LINES = ['One take.', 'Two formats'] as const;
 
 const PLANS = [
   {
@@ -93,8 +97,8 @@ const PLANS = [
 const SHARED_PRO_FEATURES = [
   'Portrait & landscape in one take',
   'Voice-synced teleprompter',
-  'Dual Lens, 4K 60fps & more',
-  'No watermarks',
+  'Dual Lens, 4K 60fps & manual controls',
+  'No watermarks · iPhone & iPad',
 ] as const;
 
 const TRUST_ITEMS = [
@@ -119,6 +123,14 @@ const TRUST_ITEMS = [
 export function CameonLanding() {
   useMotion();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const handleToggleFaq = (idx: number, question: string) => {
+    const isOpening = openFaq !== idx;
+    setOpenFaq(isOpening ? idx : null);
+    if (isOpening) {
+      trackEvent('faq_expand', { question, location: 'homepage_faq' });
+    }
+  };
 
   return (
     <div
@@ -148,16 +160,18 @@ export function CameonLanding() {
               </a>
             ))}
           </div>
-          <a
+          <TrackedAppStoreLink
             href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            location="header_nav"
             className={`${button} flex items-center gap-3 rounded-full bg-[#f2efe9] px-5 text-sm font-semibold text-[#1a1a1a] hover:bg-white`}
           >
-            <span className="h-2 w-2 rounded-full bg-[#e63946]" />
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#e63946]"
+            />
             Get Cameon
             <Icon name="arrow" className="!h-4 !w-4" />
-          </a>
+          </TrackedAppStoreLink>
         </nav>
       </header>
 
@@ -166,51 +180,74 @@ export function CameonLanding() {
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-8">
             <div className="relative z-10">
               <div className={`${micro} mb-6 flex items-center gap-2.5 text-[#c6c3bd]`}>
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946] motion-safe:animate-[record-pulse_2.5s_ease-in-out_infinite]" />
-                ONE CAMERA. EVERY FORMAT.
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#e63946] motion-safe:animate-[record-pulse_2.5s_ease-in-out_infinite]"
+                />
+                Dual Camera for iPhone &amp; iPad
               </div>
-              <h1
-                aria-label="Shoot Wide & Vertical in One Take."
-                className="text-[clamp(48px,5.5vw,79px)] font-semibold leading-[1.04] tracking-[-0.07em]"
-              >
+              <h1 className="text-[clamp(48px,5.6vw,82px)] font-semibold leading-[1.03] tracking-[-0.07em]">
                 {HERO_LINES.map((line, i) => (
                   <span
-                    aria-hidden="true"
                     key={line}
-                    className={`block overflow-hidden pb-1 ${i === 2 ? 'text-[#b5b2ac]' : ''}`}
+                    className={`block overflow-hidden pb-1 ${i === 1 ? 'text-[#b5b2ac]' : ''}`}
                   >
                     <span
                       className="block motion-safe:animate-[type-enter_1.1s_cubic-bezier(.16,1,.3,1)_both]"
                       style={{ animationDelay: `${i * 110}ms` }}
                     >
                       {line}
-                      {i === 2 && (
-                        <span className="ml-1 inline-block h-3 w-3 rounded-full bg-[#e63946] align-baseline md:h-4 md:w-4" />
+                      {i === 0 ? ' ' : ''}
+                      {i === 1 && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="ml-1 inline-block h-3 w-3 rounded-full bg-[#e63946] align-baseline md:h-4 md:w-4"
+                          />
+                          <span className="sr-only">.</span>
+                        </>
                       )}
                     </span>
                   </span>
                 ))}
               </h1>
-              <p className="mt-6 max-w-[440px] text-[17px] leading-7 text-[#c8c5be]">
-                Record portrait and landscape videos simultaneously. Create for
-                YouTube, Instagram and TikTok without filming twice.
+              <p className="mt-6 max-w-[470px] text-[17px] leading-7 text-[#c8c5be]">
+                Record vertical and horizontal videos at the same time. Capture
+                your reaction, follow your script and shoot in 4K with Cameon.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <StoreButton os="iOS" large href={APP_STORE_URL} />
-                {/* Google Play didn't launch yet — uncomment when live
-                <StoreButton os="Android" href={PLAY_STORE_URL} />
-                */}
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <StoreButton
+                  href={APP_STORE_URL}
+                  location="hero_primary"
+                  secondaryEvent="hero_cta_click"
+                  large
+                />
+                <a
+                  href="#features"
+                  onClick={() =>
+                    trackEvent('hero_cta_click', {
+                      location: 'hero_secondary',
+                      label: 'See how it works',
+                    })
+                  }
+                  className={`${button} inline-flex h-[62px] items-center gap-2.5 rounded-[11px] border border-[#3d3d39] bg-[#222220] px-5 text-sm font-medium text-[#f2efe9] hover:border-[#6e6a61] hover:bg-[#2a2a27]`}
+                >
+                  <span>See how it works</span>
+                  <Icon name="arrow" className="!h-4 !w-4 text-[#e63946]" />
+                </a>
               </div>
               <p className="mt-3.5 flex items-center gap-2 text-xs font-medium tracking-[0.02em] text-[#c8c5be]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-                Free to start · No watermarks.
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#e63946]"
+                />
+                Free HD starter recording · No watermarks · iPhone &amp; iPad.
               </p>
             </div>
 
             <HeroPhoneMockup />
           </div>
 
-          {/* Compact Trust Strip */}
           <div className="mt-10 grid grid-cols-2 gap-3 border-y border-[#2d2d2b] py-4 sm:grid-cols-4">
             {TRUST_ITEMS.map((item) => (
               <div
@@ -257,7 +294,6 @@ export function CameonLanding() {
 
         <FeaturesShowcase />
 
-        {/* Conversion CTA after Features */}
         <section
           aria-label="Start creating with Cameon"
           className="mx-auto max-w-[1328px] px-6 pb-8 pt-2 lg:px-10"
@@ -268,13 +304,18 @@ export function CameonLanding() {
                 Your next video needs only one take.
               </h2>
               <p className="mt-2.5 text-base text-[#c8c5be]">
-                Start creating with Cameon for free.
+                Start creating on iPhone and iPad with Cameon for free.
               </p>
             </div>
             <div className="flex flex-col items-start md:items-end">
-              <StoreButton os="iOS" large href={APP_STORE_URL} />
+              <StoreButton
+                href={APP_STORE_URL}
+                location="post_features_cta"
+                secondaryEvent="feature_cta_click"
+                large
+              />
               <p className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.11em] text-[#c8c5be]">
-                Free HD recording · No watermarks
+                Free HD starter recording · No watermarks
               </p>
             </div>
           </div>
@@ -292,7 +333,7 @@ export function CameonLanding() {
               Try free. Create more.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#c8c5be]">
-              Start with <span className="font-semibold text-white">Free HD recording</span> and zero watermarks. Upgrade anytime for 4K 60fps &amp; Pro tools.
+              Start with <span className="font-semibold text-white">Free HD starter recording</span> and zero watermarks. Upgrade anytime with Cameon Pro for 4K 60 FPS, Dual Lens, Front/Back &amp; Voice Teleprompter.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -312,7 +353,10 @@ export function CameonLanding() {
                       }`}
                     >
                       {plan.featured && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#e63946]"
+                        />
                       )}
                       {plan.badge}
                     </span>
@@ -327,15 +371,14 @@ export function CameonLanding() {
                 <p className="mt-3 text-sm leading-6 text-[#a8a6a0]">
                   {plan.subnote}
                 </p>
-                <a
+                <TrackedAppStoreLink
                   href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  location={`pricing_${plan.name.toLowerCase()}`}
                   className={`${button} mt-6 flex w-full items-center justify-center gap-3 rounded-full border px-4 py-2 text-sm font-semibold ${plan.featured ? 'border-[#f2efe9] bg-[#f2efe9] text-[#1a1a1a] hover:bg-white' : 'border-[#4b4b47] hover:bg-[#30302e]'}`}
                 >
                   {plan.cta}
                   <Icon name="arrow" className="!h-4 !w-4" />
-                </a>
+                </TrackedAppStoreLink>
               </article>
             ))}
           </div>
@@ -361,7 +404,7 @@ export function CameonLanding() {
         >
           <div className="mb-10">
             <p className={`${micro} mb-4 text-[#a8a6a0]`}>
-              03 / QUESTIONS &amp; ANSWERS
+              03 / FREQUENTLY ASKED QUESTIONS
             </p>
             <h2 className="text-3xl font-medium tracking-[-0.05em] md:text-[40px]">
               Built for creators who film everywhere.
@@ -370,6 +413,7 @@ export function CameonLanding() {
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaq === idx;
+              const buttonId = `faq-button-${idx}`;
               const panelId = `faq-panel-${idx}`;
               return (
                 <div
@@ -377,32 +421,38 @@ export function CameonLanding() {
                   data-reveal
                   className={`rounded-2xl border transition-colors duration-300 ${isOpen ? 'border-[#55534d] bg-[#262624]' : 'border-[#363634] bg-[#232323] hover:border-[#4b4b47]'}`}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a]"
-                  >
-                    <span className="flex items-baseline gap-4">
-                      <span className={`${micro} shrink-0 text-[#e63946]`}>
-                        0{idx + 1}
+                  <h3 className="m-0">
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => handleToggleFaq(idx, item.question)}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a1a]"
+                    >
+                      <span className="flex items-baseline gap-4">
+                        <span className={`${micro} shrink-0 text-[#e63946]`}>
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
+                          {item.question}
+                        </span>
                       </span>
-                      <span className="text-base font-medium tracking-[-0.02em] text-[#f2efe9]">
-                        {item.question}
-                      </span>
-                    </span>
-                    <Icon
-                      name="chevron"
-                      className={`!h-5 !w-5 shrink-0 text-[#a8a6a0] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#e63946]' : ''}`}
-                    />
-                  </button>
+                      <Icon
+                        name="chevron"
+                        className={`!h-5 !w-5 shrink-0 text-[#a8a6a0] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#e63946]' : ''}`}
+                      />
+                    </button>
+                  </h3>
                   <div
                     id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-6 pb-6 pl-14 text-sm leading-6 text-[#a8a6a0]">
+                      <p className="px-6 pb-6 pl-14 text-sm leading-6 text-[#c4c1ba]">
                         {item.answer}
                       </p>
                     </div>
@@ -412,7 +462,6 @@ export function CameonLanding() {
             })}
           </div>
         </section>
-
       </main>
 
       <footer className="mx-auto max-w-[1328px] px-6 pb-24 pt-9 md:pb-9 lg:px-10">
@@ -431,13 +480,32 @@ export function CameonLanding() {
             SEE DIFFERENTLY. ↗
           </span>
         </div>
+
         <div className="flex flex-wrap items-center justify-between gap-6">
           <Logo />
           <p className={`${micro} text-[#a8a6a0]`}>
             FILM ONCE. POST EVERYWHERE.
           </p>
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#a8a6a0]">
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2a] pt-6">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#a8a6a0]">
+            Recording Guides
+          </p>
+          <nav aria-label="Feature guides" className="flex flex-wrap gap-6 text-sm text-[#c8c5be]">
+            {FEATURE_LANDING_PAGES.map((guide) => (
+              <Link
+                key={guide.path}
+                href={guide.path}
+                className={`${button} flex items-center hover:text-white`}
+              >
+                {guide.title}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#a8a6a0]">
           <span>
             © {new Date().getFullYear()} CAMEON. MADE FOR YOUR POINT OF VIEW.
           </span>
@@ -462,7 +530,7 @@ export function CameonLanding() {
             </Link>
             <a
               className={`${button} flex items-center hover:text-white`}
-              href="https://www.instagram.com/cameon_app"
+              href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noreferrer"
             >
@@ -470,7 +538,7 @@ export function CameonLanding() {
             </a>
             <a
               className={`${button} flex items-center hover:text-white`}
-              href="https://www.tiktok.com/@cameon_app"
+              href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noreferrer"
             >
@@ -485,22 +553,24 @@ export function CameonLanding() {
         <div className="mx-auto flex max-w-md items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-[#f2efe9]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#e63946]"
+              />
               Cameon
             </p>
             <p className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-[#bcbab4]">
               Free to start · No watermarks
             </p>
           </div>
-          <a
+          <TrackedAppStoreLink
             href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            location="mobile_sticky_cta"
             className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-[#f2efe9] px-4 text-xs font-semibold text-[#1a1a1a] shadow-lg active:scale-95"
           >
-            Download iOS
+            Download on App Store
             <Icon name="arrow" className="!h-3.5 !w-3.5" />
-          </a>
+          </TrackedAppStoreLink>
         </div>
       </div>
     </div>
@@ -508,70 +578,44 @@ export function CameonLanding() {
 }
 
 function StoreButton({
-  os,
   href,
+  location,
+  secondaryEvent,
   large = false,
 }: {
-  os: 'iOS' | 'Android';
   href: string;
+  location: string;
+  secondaryEvent?: 'hero_cta_click' | 'feature_cta_click';
   large?: boolean;
 }) {
   return (
-    <a
+    <TrackedAppStoreLink
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={
-        os === 'iOS'
-          ? 'Download Cameon on the App Store'
-          : 'Get Cameon on Google Play'
-      }
-      className={`${button} inline-flex items-center justify-center rounded-[11px] border border-[#a6a6a6]/80 bg-black text-white shadow-[0_12px_32px_rgba(0,0,0,0.48)] hover:border-white hover:bg-[#0d0d0d] ${large ? 'h-[62px] min-w-[202px] gap-3 px-5' : 'h-[52px] min-w-[168px] gap-2.5 px-4'}`}
+      location={location}
+      eventName="app_store_click"
+      secondaryEvent={secondaryEvent}
+      ariaLabel="Download Cameon on the App Store"
+      className={`${button} inline-flex items-center justify-center rounded-[11px] border border-[#a6a6a6]/80 bg-black text-white shadow-[0_12px_32px_rgba(0,0,0,0.48)] hover:border-white hover:bg-[#0d0d0d] ${large ? 'h-[62px] min-w-[208px] gap-3 px-5' : 'h-[52px] min-w-[168px] gap-2.5 px-4'}`}
     >
-      {os === 'iOS' ? (
-        <svg
-          viewBox="0 0 24 24"
-          className={`${large ? 'h-8 w-8' : 'h-7 w-7'} shrink-0 fill-current`}
-          aria-hidden="true"
-        >
-          <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
-        </svg>
-      ) : (
-        <svg
-          viewBox="0 0 24 24"
-          className="h-6 w-6 shrink-0"
-          aria-hidden="true"
-        >
-          <path
-            fill="#4285F4"
-            d="M3.61 1.814A1.45 1.45 0 0 0 3.2 2.84v18.32c0 .41.15.77.41 1.03l.06.05 10.26-10.26v-.24L3.67 1.76l-.06.054Z"
-          />
-          <path
-            fill="#34A853"
-            d="m17.35 15.4-3.42-3.42v-.24l3.42-3.42.08.045 4.05 2.3c1.16.66 1.16 1.74 0 2.4l-4.05 2.3-.08.035Z"
-          />
-          <path
-            fill="#FBBC05"
-            d="M17.43 15.365 13.93 11.86 3.61 22.19c.38.4 1.01.45 1.72.05l12.1-6.875Z"
-          />
-          <path
-            fill="#EA4335"
-            d="M17.43 8.355 5.33 1.48c-.71-.4-1.34-.35-1.72.05L13.93 11.86l3.5-3.505Z"
-          />
-        </svg>
-      )}
+      <svg
+        viewBox="0 0 24 24"
+        className={`${large ? 'h-8 w-8' : 'h-7 w-7'} shrink-0 fill-current`}
+        aria-hidden="true"
+      >
+        <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+      </svg>
       <span className="flex flex-col text-left">
         <span
           className={`${large ? 'text-[11px]' : 'text-[10px]'} font-medium leading-none tracking-[0.02em] text-white/90`}
         >
-          {os === 'iOS' ? 'Download on the' : 'GET IT ON'}
+          Download on the
         </span>
         <span
           className={`${large ? 'text-[21px]' : 'text-[18px]'} mt-0.5 font-semibold leading-[1.1] tracking-[-0.02em] text-white`}
         >
-          {os === 'iOS' ? 'App Store' : 'Google Play'}
+          App Store
         </span>
       </span>
-    </a>
+    </TrackedAppStoreLink>
   );
 }

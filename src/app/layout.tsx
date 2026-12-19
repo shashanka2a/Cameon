@@ -16,11 +16,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.app';
-const siteTitle =
-  'Cameon - Dual Camera App | Record Vertical & Horizontal Video';
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.shashank.store';
+const siteTitle = 'Cameon – Dual Camera & Dual Format Video Recorder';
 const siteDescription =
-  'Cameon is a dual camera app to shoot vertical (9:16) and horizontal (16:9) video at the same time—front and back camera, voice teleprompter, zero watermarks.';
+  'Record vertical and horizontal videos simultaneously on iPhone. Capture front and back cameras together, shoot in 4K and use a voice-synced teleprompter.';
+const socialTitle = 'Cameon. One Take. Two Formats.';
+const socialDescription =
+  'Record portrait and landscape simultaneously. Capture both cameras and create content for every platform.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,46 +33,40 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   applicationName: 'Cameon',
-  keywords: [
-    'Cameon',
-    'dual camera app',
-    'shoot vertical and horizontal at the same time',
-    '9:16 and 16:9 video recorder',
-    'front and back camera app',
-    'dual orientation camera',
-    'voice teleprompter camera',
-    'no watermark dual camera',
-    'YouTube and Reels camera',
-    'split screen video recorder',
-  ],
   authors: [{ name: 'Cameon' }],
   creator: 'Cameon',
   publisher: 'Cameon',
   category: 'Photography & Video',
-  alternates: {
-    canonical: '/',
+  itunes: {
+    appId: '6844909698',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: '/',
+    url: `${siteUrl}/`,
     siteName: 'Cameon',
-    title: siteTitle,
-    description: siteDescription,
+    title: socialTitle,
+    description: socialDescription,
     images: [
       {
-        url: '/images/logo.png',
-        width: 1254,
-        height: 1254,
-        alt: 'Cameon dual-lens chameleon logo',
+        url: `${siteUrl}/cameon-og.jpg`,
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'Cameon recording vertical and horizontal videos from a single take.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteTitle,
-    description: siteDescription,
-    images: ['/images/logo.png'],
+    title: socialTitle,
+    description: socialDescription,
+    images: [
+      {
+        url: `${siteUrl}/cameon-og.jpg`,
+        alt: 'Cameon recording vertical and horizontal videos from a single take.',
+      },
+    ],
   },
   icons: {
     icon: [
@@ -97,7 +94,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1a1a1a',
+  themeColor: '#080808',
   colorScheme: 'dark',
 };
 

@@ -1,21 +1,33 @@
 # Cameon
 
-> Dual camera app to shoot vertical (9:16) and horizontal (16:9) video at the same time in one take, with zero watermarks.
+> Dual camera video recorder for iPhone and iPad to capture vertical (9:16) and horizontal (16:9) video simultaneously in a single take, with zero watermarks.
 
-- Canonical URL: https://cameon.app
-- Platforms: iOS and Android
-- Category: Video Camera / Creator Production App
+- Canonical URL: https://cameon.shashank.store/
+- App Store: https://apps.apple.com/app/id6844909698
+- Platforms: iPhone and iPad (iOS, iPadOS)
+- Category: Photo & Video
+
+## Key Pages
+
+- [Home](https://cameon.shashank.store/)
+- [Record Vertical and Horizontal Video at the Same Time](https://cameon.shashank.store/record-vertical-and-horizontal-video)
+- [Record Front and Back Cameras Simultaneously](https://cameon.shashank.store/dual-camera-iphone)
+- [Voice-Synced Teleprompter for iPhone](https://cameon.shashank.store/voice-teleprompter)
+- [Support](https://cameon.shashank.store/support)
+- [Privacy Policy](https://cameon.shashank.store/privacy)
+- [Terms of Use](https://cameon.shashank.store/terms)
 
 ## Core Capabilities
 
-- **Dual-Ratio Capture (9:16 + 16:9)**: Record vertical video for Reels, TikTok, and YouTube Shorts simultaneously alongside 16:9 widescreen video for YouTube, plus your original source recording as three separate raw files.
-- **Front & Back Dual Camera Recording**: Record both front and back cameras in sync using Picture-in-Picture (PiP), Split Screen, or Diagonal layouts.
-- **Voice-Tracked Teleprompter**: Built-in teleprompter that follows your voice pacing with configurable frame safe zones.
-- **Retake & Stitch**: Re-record missed lines and stitch good takes directly inside the camera without external editing.
-- **4K 60fps & Zero Watermarks**: Clean exports with no watermarks across all plans and the 3-day free trial.
+- **Dual-Format Capture (9:16 + 16:9)**: Record vertical video for Instagram Reels, TikTok, and YouTube Shorts alongside 16:9 horizontal video for YouTube in one take.
+- **Front & Back Dual Camera Recording**: Record front and back cameras together with Picture-in-Picture (PiP), split screen, circle, and diagonal layouts and live camera feed switching.
+- **Voice-Synced Teleprompter**: On-device teleprompter that paces with your voice with adjustable text size, opacity, and scrolling speed.
+- **Professional Camera Controls**: Up to 4K 60 FPS capture on supported devices and modes, plus manual exposure, ISO, shutter speed, white balance, and external microphone support.
+- **Private & Watermark-Free**: On-device processing with no account required and watermark-free local exports.
 
 ## Pricing
 
-- **Weekly ($3.99 / Week)**: 3 Days free trial, then $3.99 / Week. Includes portrait & landscape in one take, voice-synced teleprompter, Dual Lens, 4K & more.
-- **Monthly ($7.99 / Month · Popular)**: $1.84 / Week equivalent with full access to all Dual Lens, 4K, and teleprompter features.
-- **Yearly ($24.99 / Year · Best Offer)**: $0.48 / Week equivalent with full access to all features and future updates.
+- **Starter Access**: Free to download on the App Store with subscription-free HD recording and zero watermarks.
+- **Cameon Pro Weekly**: $3.99/week after a 3-day auto-renewing free trial.
+- **Cameon Pro Monthly**: $7.99/month auto-renewing subscription.
+- **Cameon Pro Yearly**: $24.99/year auto-renewing subscription.
