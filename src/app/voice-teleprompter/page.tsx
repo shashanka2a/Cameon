@@ -1,84 +1,102 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { FeaturePageShell } from '@/components/FeaturePageShell';
-import { AppStoreBadge } from '@/components/AppStoreBadge';
-import { Icon } from '@/components/Icons';
+import { GuideArticle, GuideFigure } from '@/components/GuideArticle';
 import {
-  APP_STORE_URL,
+  buildArticleNode,
   buildBreadcrumbNode,
   buildFaqNode,
   buildPageMetadata,
   buildWebPageNode,
-  SITE_IDS,
   SITE_NAME,
+  SITE_URL,
   type FaqItem,
 } from '@/lib/seo-data';
 
 const PAGE_PATH = '/voice-teleprompter';
 const PAGE_TITLE = 'Voice-Synced Teleprompter for iPhone | Cameon';
 const PAGE_DESCRIPTION =
-  'Read scripts smoothly on camera with Cameon’s voice-synced teleprompter for iPhone and iPad. On-device audio pacing, adjustable font size, opacity, scroll speed, and frame safe zones.';
+  'How to set up a voice-synced teleprompter on iPhone and iPad, format scripts for natural pacing, maintain direct eye contact, and optimize lighting and microphone placement.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: PAGE_PATH,
   ogTitle: PAGE_TITLE,
-  ogDescription:
-    'Look directly into the camera lens while Cameon scrolls your script in sync with your voice—processed entirely on device.',
+  ogDescription: PAGE_DESCRIPTION,
 });
 
-const WORKFLOW_STEPS = [
+const STEPS = [
   {
-    number: '01',
-    title: 'Write or Paste Your Script',
-    body: 'Open Cameon’s teleprompter panel right inside the camera viewfinder—no second monitor, external glass rig, or account required.',
+    title: 'Open the teleprompter and add your script',
+    detail:
+      'Tap the teleprompter icon in the top-right toolbar of Cameon, tap the edit pencil icon to paste or write your talking points, and break text into short readable phrases.',
   },
   {
-    number: '02',
-    title: 'Tune Size, Opacity & Safe Zones',
-    body: 'Adjust typography size, background opacity, and overlay positioning close to the lens while checking 9:16 and 16:9 safe framing guides.',
+    title: 'Adjust text size, opacity, and scroll mode',
+    detail:
+      'Tap the gear icon inside the teleprompter panel to tune font size, overlay background opacity, and either voice-synced scrolling or fixed manual scroll speed.',
   },
   {
-    number: '03',
-    title: 'Speak at Your Natural Cadence',
-    body: 'Voice sync advances lines as you speak and waits when you pause, emphasize a takeaway, or ad-lib a thought.',
+    title: 'Position the window near the camera lens',
+    detail:
+      'Keep the active highlighted line as close as possible to the front camera notch/island so your eyes stay aimed directly at viewers.',
   },
   {
-    number: '04',
-    title: 'Save Watermark-Free Takes',
-    body: 'Pair scripted delivery with Single Lens, Dual Lens 9:16 + 16:9, or Front/Back recording and save locally without watermarks.',
+    title: 'Press record and speak at your normal pace',
+    detail:
+      'Voice sync listens locally through your microphone, advancing text as you speak and pausing naturally whenever you breathe or improvise.',
   },
 ] as const;
 
-const TELEPROMPTER_FAQS: FaqItem[] = [
+const TIPS = [
+  'Format lines at roughly 6–8 words per line with blank line breaks between ideas so each sentence reads in a single glance.',
+  'Write how you speak—short contractions and plain words sound far more natural on camera than dense paragraphs.',
+  'Read around 130–150 words per minute for tutorials and product explanations; rush only if the topic benefits from fast pacing.',
+  'Keep the phone roughly 20–30 inches (50–75 cm) away so slight horizontal eye movement across lines stays practically invisible.',
+] as const;
+
+const TROUBLESHOOTING = [
   {
-    question: 'Does Cameon’s teleprompter automatically follow my voice?',
-    answer:
-      'Yes. Cameon’s built-in voice-synced teleprompter paces scrolling as you speak, or lets you switch to manual scrolling speed whenever you prefer a fixed tempo.',
+    issue: 'Voice-synced scrolling pauses or stops moving',
+    fix: 'Check iOS Settings → Cameon → Microphone to ensure Microphone access is allowed, and confirm mute is toggled off in the camera toolbar.',
   },
   {
-    question: 'Are my voice audio and scripts uploaded to the cloud?',
-    answer:
-      'No. Cameon runs microphone audio processing for voice-synced scrolling locally on your iPhone or iPad and does not retain voiceprints or upload your footage.',
+    issue: 'Viewers can tell your eyes are reading side to side',
+    fix: 'Narrow the teleprompter window, increase distance slightly from the lens, and move the active highlight line directly beneath the front camera.',
   },
   {
-    question: 'Can I customize text size and transparency inside the overlay?',
+    issue: 'Script is hard to read over bright backgrounds',
+    fix: 'Increase the teleprompter panel opacity inside the panel settings gear so the ivory text keeps crisp contrast against the live preview.',
+  },
+] as const;
+
+const FAQS: FaqItem[] = [
+  {
+    question: 'Does the voice-synced teleprompter upload my audio or scripts?',
     answer:
-      'Yes. You can adjust teleprompter font size, overlay opacity, and scrolling speed directly above the live camera preview.',
+      'No. Cameon processes microphone audio locally on your iPhone or iPad to pace scrolling. Audio is not retained as voiceprints or sent to cloud servers.',
+  },
+  {
+    question: 'Can I switch to manual scrolling instead of voice sync?',
+    answer:
+      'Yes. Inside the teleprompter settings panel, you can adjust text size, overlay opacity, and scrolling speed whenever you prefer a steady timer.',
+  },
+  {
+    question: 'Does the teleprompter show up in my saved video?',
+    answer:
+      'No. The floating teleprompter card is strictly a live viewfinder overlay and never appears in your saved or exported recordings.',
   },
 ];
 
 const breadcrumb = buildBreadcrumbNode(
   [
     { name: SITE_NAME, path: '/' },
-    { name: 'Voice-Synced Teleprompter', path: PAGE_PATH },
+    { name: 'Guides', path: '/#features' },
+    { name: 'Voice Teleprompter', path: PAGE_PATH },
   ],
   PAGE_PATH,
 );
 
-const pageSchema = {
+const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     buildWebPageNode({
@@ -88,191 +106,125 @@ const pageSchema = {
       breadcrumbId: breadcrumb['@id'],
     }),
     breadcrumb,
-    { '@id': SITE_IDS.app },
-    buildFaqNode(TELEPROMPTER_FAQS, PAGE_PATH),
+    buildArticleNode({
+      path: PAGE_PATH,
+      headline: 'How to use a voice-synced teleprompter on iPhone',
+      description: PAGE_DESCRIPTION,
+      image: `${SITE_URL}/images/cameon-voice-teleprompter.webp`,
+    }),
+    buildFaqNode(FAQS, PAGE_PATH),
   ],
 };
 
-export default function VoiceTeleprompterPage() {
+export default function VoiceTeleprompterGuidePage() {
   return (
-    <FeaturePageShell
+    <GuideArticle
       featureKey="voice-teleprompter"
-      breadcrumbLabel="Voice-Synced Teleprompter"
+      currentPath={PAGE_PATH}
+      breadcrumbLabel="Voice Teleprompter"
+      title="How to use a voice-synced teleprompter on iPhone"
+      readTime="4 min read"
+      intro="A voice-synced teleprompter paces your script automatically as you speak, pausing when you breathe or go off-script. In Cameon, tap the teleprompter icon, paste short-line talking points, position the overlay beneath the front camera lens, and record with on-device voice tracking—no external glass rig required."
+      steps={STEPS}
+      tips={TIPS}
+      troubleshooting={TROUBLESHOOTING}
+      faqs={FAQS}
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.13em] text-[#c6c3bd]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-            ON-DEVICE SCRIPT TELEPROMPTER
-          </p>
-          <h1 className="text-[clamp(36px,5vw,64px)] font-semibold leading-[1.04] tracking-[-0.06em]">
-            A Teleprompter That Follows Your Voice
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-[#c8c5be]">
-            Keep natural eye contact with the camera lens without memorizing
-            paragraphs or fighting fixed-speed scrolling timers. Cameon paces
-            your script with your speech locally on device.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <AppStoreBadge
-              href={APP_STORE_URL}
-              location="teleprompter_hero"
-              secondaryEvent="feature_cta_click"
-              supportingText="Free HD starter · No watermarks"
-            />
-            <Link
-              href="/record-vertical-and-horizontal-video"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4b4b47] px-5 text-sm font-medium text-[#f2efe9] transition-colors hover:border-[#777268] hover:bg-[#232323]"
-            >
-              Combine with 9:16 + 16:9 Capture
-            </Link>
-          </div>
-        </div>
-
-        <div className="mx-auto w-full max-w-[320px]">
-          <div className="overflow-hidden rounded-[34px] border border-[#3d3d3a] bg-[#0d0d0d] p-2 shadow-[0_28px_60px_rgba(0,0,0,0.65)]">
-            <Image
-              src="/images/cameon-voice-teleprompter.webp"
-              alt="Cameon talking-head camera viewfinder displaying a floating voice-synced teleprompter card near the lens"
-              width={720}
-              height={1048}
-              priority
-              sizes="(max-width: 768px) 80vw, 320px"
-              className="h-auto w-full rounded-[26px]"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-16 grid gap-6 rounded-2xl border border-[#32322f] bg-[#20201f] p-7 md:grid-cols-2 md:p-9">
-        <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#e63946]">
-            TUTORIALS &amp; TALKING-HEAD VIDEO
-          </p>
-          <h2 className="text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-            Built for Educators, Reviewers, and Solo Creators
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-[#c4c1ba]">
-            Traditional auto-scroll timers force you to rush if you elaborate
-            or pause mid-take. Cameon listens directly on your device so text
-            highlights follow your spoken pace, letting tutorials, product
-            reviews, founder updates, and scripted hooks feel conversational.
-          </p>
-        </div>
-        <div className="space-y-3 rounded-xl border border-[#363634] bg-[#232323] p-5">
-          <h3 className="text-base font-medium text-[#f2efe9]">
-            Script &amp; Camera Controls in One Interface
-          </h3>
-          <ul className="space-y-2.5 text-sm leading-6 text-[#c4c1ba]">
-            <li className="flex items-start gap-2.5">
-              <Icon name="check" className="!mt-0.5 !h-4 !w-4 text-[#e63946]" />
-              <span>
-                Adjustable script font size, panel opacity, and manual or voice
-                scrolling speed.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Icon name="check" className="!mt-0.5 !h-4 !w-4 text-[#e63946]" />
-              <span>
-                Positioned near the front camera lens so your gaze stays
-                centered and natural.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Icon name="check" className="!mt-0.5 !h-4 !w-4 text-[#e63946]" />
-              <span>
-                Works with on-device audio processing, up to 4K 60 FPS video,
-                and external microphones.
-              </span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="mt-14">
-        <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#a8a6a0]">
-          PRACTICAL SETUP
+      <section className="py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          How the teleprompter overlay works
+        </h2>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Fixed-speed timers force you to rush if you elaborate on a point.
+          Cameon&apos;s overlay listens locally through your microphone and
+          highlights the active spoken phrase so you can speak conversationally,
+          pause naturally, and restart lines without touching the screen.
         </p>
-        <h2 className="mb-6 text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-          How to Film Scripted Videos with Cameon
+
+        <GuideFigure
+          src="/images/cameon-guide-teleprompter-card.webp"
+          alt="Cropped view of Cameon floating teleprompter card showing active highlighted phrase, edit icon, settings gear, and expand button"
+          width={444}
+          height={264}
+          maxWidthClass="max-w-[360px]"
+          caption="The floating script panel includes an edit pencil, active phrase highlight, settings gear, and expand control."
+        />
+      </section>
+
+      <section className="border-t border-white/[0.08] py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          How to maintain natural eye contact
         </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {WORKFLOW_STEPS.map((step) => (
-            <article
-              key={step.number}
-              className="rounded-2xl border border-[#32322f] bg-[#20201f] p-5"
-            >
-              <p className="font-mono text-xs uppercase tracking-[0.13em] text-[#e63946]">
-                STEP {step.number}
-              </p>
-              <h3 className="mt-2 text-base font-medium text-[#f2efe9]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-[#b3b0a9]">
-                {step.body}
-              </p>
-            </article>
-          ))}
-        </div>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Eye-line drift happens when text sits near the middle of the screen or
+          too close to your face. Raising the device so the lens is at eye level
+          and anchoring the highlighted line right below the camera minimizes
+          the vertical gaze angle dramatically.
+        </p>
+
+        {/* Minimal inline eye-contact schematic */}
+        <figure className="my-7 flex flex-col items-center">
+          <svg
+            viewBox="0 0 420 150"
+            className="w-full max-w-[420px] rounded-[12px] border border-white/[0.08] bg-[#141413] p-2"
+            role="img"
+            aria-label="Diagram showing recommended 20 to 30 inch distance between speaker eyes and iPhone camera lens with script directly below lens"
+          >
+            {/* Speaker */}
+            <circle cx="72" cy="58" r="18" fill="#d8d5ce" fillOpacity="0.16" stroke="#d8d5ce" strokeWidth="1.2" />
+            <path d="M48 112c5-20 43-20 48 0" fill="none" stroke="#d8d5ce" strokeWidth="1.2" strokeLinecap="round" />
+            <text x="72" y="132" fill="#a8a6a0" fontSize="10" fontFamily="sans-serif" textAnchor="middle">
+              Speaker
+            </text>
+
+            {/* Phone */}
+            <rect x="330" y="34" width="32" height="62" rx="5" fill="#1d1d1b" stroke="#6b6861" strokeWidth="1.3" />
+            <circle cx="346" cy="44" r="3" fill="#e63946" />
+            <rect x="335" y="51" width="22" height="14" rx="2" fill="rgba(242,239,233,0.18)" stroke="#f2efe9" strokeWidth="0.8" />
+            <text x="346" y="114" fill="#a8a6a0" fontSize="10" fontFamily="sans-serif" textAnchor="middle">
+              Lens + Script
+            </text>
+
+            {/* Gaze line */}
+            <line x1="90" y1="54" x2="342" y2="44" stroke="#e63946" strokeWidth="1.2" strokeDasharray="4 3" />
+            <line x1="90" y1="58" x2="334" y2="58" stroke="#d8d5ce" strokeOpacity="0.55" strokeWidth="1" />
+
+            {/* Distance marker */}
+            <line x1="106" y1="90" x2="318" y2="90" stroke="#6b6861" strokeWidth="1" />
+            <text x="212" y="84" fill="#d8d5ce" fontSize="10" fontFamily="monospace" textAnchor="middle">
+              20–30 in (50–75 cm)
+            </text>
+          </svg>
+          <figcaption className="mt-2.5 text-center text-[13px] text-[#a8a6a0]">
+            Keeping your script close to the front lens narrows the vertical
+            gaze gap to just a few degrees.
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="mt-14 grid items-center gap-8 rounded-2xl border border-[#32322f] bg-[#20201f] p-7 lg:grid-cols-[1.15fr_0.85fr] lg:p-9">
-        <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#e63946]">
-            ON-DEVICE PRIVACY + PRO EXPOSURE
-          </p>
-          <h2 className="text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-            Pro Controls Without Cloud Uploads
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-[#c4c1ba]">
-            Pair your teleprompter script with up to 4K 60 FPS video capture on
-            supported iPhone and iPad models, fine-tune exposure, ISO, shutter
-            speed, and white balance, and connect an external microphone—all
-            processed locally with zero watermarks.
-          </p>
-        </div>
-
-        <div className="mx-auto w-full max-w-[260px]">
-          <div className="overflow-hidden rounded-[32px] border border-[#3d3d3a] bg-[#0d0d0d] p-2">
-            <Image
-              src="/images/cameon-4k-camera-controls.webp"
-              alt="Cameon iPhone viewfinder showing 4K 60 FPS controls, grid lines, and lens options"
-              width={720}
-              height={1377}
-              loading="lazy"
-              sizes="(max-width: 768px) 80vw, 260px"
-              className="h-auto w-full rounded-[24px]"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-14">
-        <h2 className="mb-6 text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-          Voice Teleprompter FAQs
+      <section className="border-t border-white/[0.08] py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          Lighting and microphone placement
         </h2>
-        <div className="space-y-3">
-          {TELEPROMPTER_FAQS.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-2xl border border-[#363634] bg-[#232323] p-6"
-            >
-              <h3 className="text-base font-medium text-[#f2efe9]">
-                {faq.question}
-              </h3>
-              <p className="mt-2.5 text-sm leading-6 text-[#c4c1ba]">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Clear audio and soft light matter more than complex rigs when filming
+          talking-head explanations. Face a diffused window or soft key light
+          positioned slightly above eye level so shadows fall naturally, and
+          avoid placing strong backlighting behind your shoulders.
+        </p>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          For cleaner voice detection and speech quality, record in a quiet room
+          with soft surfaces (curtains, rugs, or bookshelves) to reduce echo.
+          Keep the phone microphone unobstructed—or plug in an external mic—so
+          both the recorded clip and voice-synced scrolling track every phrase
+          accurately.
+        </p>
       </section>
-    </FeaturePageShell>
+    </GuideArticle>
   );
 }

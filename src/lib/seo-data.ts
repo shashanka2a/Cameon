@@ -375,3 +375,43 @@ export function buildFaqNode(items: readonly FaqItem[], idPath = '/') {
     })),
   };
 }
+
+export function buildArticleNode({
+  path,
+  headline,
+  description,
+  image,
+  datePublished = LAST_MODIFIED_ISO,
+  dateModified = LAST_MODIFIED_ISO,
+}: {
+  path: string;
+  headline: string;
+  description: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const url = absoluteUrl(path);
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline,
+    description,
+    image: image || OG_IMAGE_SPEC.url,
+    datePublished,
+    dateModified,
+    inLanguage: 'en-US',
+    mainEntityOfPage: {
+      '@id': `${url}#webpage`,
+    },
+    author: {
+      '@id': SITE_IDS.organization,
+    },
+    publisher: {
+      '@id': SITE_IDS.organization,
+    },
+    about: {
+      '@id': SITE_IDS.app,
+    },
+  };
+}

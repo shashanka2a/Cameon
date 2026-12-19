@@ -1,102 +1,110 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { FeaturePageShell } from '@/components/FeaturePageShell';
-import { AppStoreBadge } from '@/components/AppStoreBadge';
+import { GuideArticle, GuideFigure } from '@/components/GuideArticle';
 import {
-  APP_STORE_URL,
+  buildArticleNode,
   buildBreadcrumbNode,
   buildFaqNode,
   buildPageMetadata,
   buildWebPageNode,
-  SITE_IDS,
   SITE_NAME,
+  SITE_URL,
   type FaqItem,
 } from '@/lib/seo-data';
 
 const PAGE_PATH = '/record-vertical-and-horizontal-video';
 const PAGE_TITLE = 'Record Vertical and Horizontal Video at Once | Cameon';
 const PAGE_DESCRIPTION =
-  'Learn how to record 9:16 vertical and 16:9 horizontal video simultaneously on iPhone and iPad in one take with Cameon—ready for YouTube, Reels, Shorts, and TikTok without cropping compromise.';
+  'Learn how to record 9:16 vertical and 16:9 horizontal video simultaneously on iPhone and iPad, compare platform aspect ratios, frame subjects for both crops, and export cleanly.';
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: PAGE_PATH,
   ogTitle: PAGE_TITLE,
-  ogDescription:
-    'Capture clean 9:16 vertical video and 16:9 horizontal video at the same time from a single take on iPhone and iPad.',
+  ogDescription: PAGE_DESCRIPTION,
 });
+
+const PLATFORM_RATIOS = [
+  { platform: 'YouTube (long-form)', ratio: '16:9', typicalRes: '1920×1080 or 3840×2160' },
+  { platform: 'YouTube Shorts', ratio: '9:16', typicalRes: '1080×1920' },
+  { platform: 'Instagram Reels', ratio: '9:16', typicalRes: '1080×1920' },
+  { platform: 'TikTok', ratio: '9:16', typicalRes: '1080×1920' },
+  { platform: 'Web embeds & courses', ratio: '16:9', typicalRes: '1920×1080' },
+] as const;
 
 const STEPS = [
   {
-    number: '01',
-    title: 'Select Dual Lens Mode',
-    body: 'Open Cameon and tap Dual Lens at the bottom of the viewfinder to enable simultaneous portrait (9:16) and landscape (16:9) capture pills.',
+    title: 'Select Dual Lens mode',
+    detail:
+      'Open Cameon and choose Dual Lens in the bottom mode switcher. Floating 9:16 vertical and 16:9 horizontal preview thumbnails appear on the right side of the viewfinder.',
   },
   {
-    number: '02',
-    title: 'Preview Both Crops While Framing',
-    body: 'Use the floating 9:16 and 16:9 live previews and swap icon inside the viewfinder to make sure speakers and key action stay framed cleanly in both orientations.',
+    title: 'Frame the subject inside both previews',
+    detail:
+      'Use the rule-of-thirds grid and compare both floating thumbnails before hitting record. Tap the swap icon between thumbnails whenever you want to prioritize the other aspect ratio preview.',
   },
   {
-    number: '03',
-    title: 'Press Record Once',
-    body: 'Shoot at HD or up to 4K 60 FPS on supported devices without stopping to rotate your iPhone or iPad or repeat the scene for a second platform.',
+    title: 'Choose your resolution and start recording',
+    detail:
+      'Check the resolution pill in the top-left corner (HD starter or up to 4K 60 FPS on supported devices and modes), then press the shutter once to capture both formats together.',
   },
   {
-    number: '04',
-    title: 'Save Clean Files Locally',
-    body: 'Review clips inside Saved Recordings and export vertical 9:16 and horizontal 16:9 videos directly to Photos without watermarks.',
-  },
-] as const;
-
-const COMPARISON_ROWS = [
-  {
-    topic: 'Framing visibility while filming',
-    cameon: 'Live simultaneous 9:16 and 16:9 previews ensure your subject fits both frames before you cut.',
-    cropping: 'You only see one framing grid while shooting and risk cutting off edges later.',
-  },
-  {
-    topic: 'Resolution & composition',
-    cameon: 'Dedicated 9:16 and 16:9 captures preserve deliberate composition for each screen.',
-    cropping: 'Pillarboxing or tight center-punching 16:9 into 9:16 discards 68% of horizontal pixels.',
-  },
-  {
-    topic: 'Multi-platform delivery speed',
-    cameon: 'One performance feeds YouTube, Instagram Reels, YouTube Shorts, and TikTok immediately.',
-    cropping: 'Requires manual keyframing, pan-and-scan keyframes, or filming the scene twice.',
+    title: 'Review and export from Saved Recordings',
+    detail:
+      'Open Saved Recordings, filter by Dual if helpful, verify framing in each clip, and save watermark-free files directly to your Photos library.',
   },
 ] as const;
 
-const DUAL_FORMAT_FAQS: FaqItem[] = [
+const TIPS = [
+  'Step slightly farther back than usual so the vertical 9:16 crop retains shoulder room, hand gestures, and background context.',
+  'Keep the primary speaker or product centered horizontally while filming; side-by-side props can fall outside the 9:16 boundary.',
+  'Leave margin at the top and bottom of the 9:16 preview for Reels, Shorts, and TikTok interface buttons and captions.',
+  'Test a short 5-second clip first in your target lighting so exposure stays consistent across both formats.',
+] as const;
+
+const TROUBLESHOOTING = [
   {
-    question:
-      'Can I record 9:16 and 16:9 video in one take without rotating my iPhone?',
-    answer:
-      'Yes. In Cameon Dual Lens mode, you hold your iPhone or iPad naturally and preview both vertical 9:16 and horizontal 16:9 framings simultaneously while recording.',
+    issue: 'Hands or props get cut off in the 9:16 version',
+    fix: 'Use the 1× lens from a slightly wider distance and align key action inside the center column of the grid overlay instead of the outer edges.',
   },
   {
-    question: 'Does dual-format capture add any watermark or require an account?',
-    answer:
-      'No. Cameon processes recordings locally on your device, requires no account sign-in, and saves all exports without a watermark.',
+    issue: '4K 60 FPS is unavailable or files grow quickly',
+    fix: 'Maximum resolution and frame rate vary by device hardware and active recording mode. Dropping to 30 FPS or 1080p reduces heat and storage usage on longer sessions.',
   },
   {
-    question: 'Which platforms benefit most from simultaneous 9:16 + 16:9 video?',
+    issue: 'Exports do not appear in Photos',
+    fix: 'Open iPhone Settings → Cameon → Photos and confirm permission is enabled so Cameon can write exported clips to your library.',
+  },
+] as const;
+
+const FAQS: FaqItem[] = [
+  {
+    question: 'Do I have to rotate my phone to record 9:16 and 16:9 at the same time?',
     answer:
-      'Creators publishing long-form YouTube videos, podcasts, product demos, or tutorials in 16:9 while posting vertical clips to Instagram Reels, TikTok, and YouTube Shorts save an entire extra take and post-production pass.',
+      'No. Dual Lens mode monitors and captures both vertical 9:16 and horizontal 16:9 framings simultaneously while you hold your iPhone or iPad steadily in one position.',
+  },
+  {
+    question: 'Why is recording both formats better than cropping 16:9 in an editor?',
+    answer:
+      'Cropping horizontal footage to vertical later discards roughly two-thirds of the horizontal frame and risks cutting off movement you could not see while filming. Previewing both ratios live lets you compose deliberately on set.',
+  },
+  {
+    question: 'Does Cameon add a watermark to exported videos?',
+    answer:
+      'No. Cameon processes recordings locally on device and saves exported videos without adding a watermark.',
   },
 ];
 
 const breadcrumb = buildBreadcrumbNode(
   [
     { name: SITE_NAME, path: '/' },
-    { name: 'Record Vertical & Horizontal Video', path: PAGE_PATH },
+    { name: 'Guides', path: '/#features' },
+    { name: 'Dual Format Recording', path: PAGE_PATH },
   ],
   PAGE_PATH,
 );
 
-const pageSchema = {
+const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     buildWebPageNode({
@@ -106,204 +114,161 @@ const pageSchema = {
       breadcrumbId: breadcrumb['@id'],
     }),
     breadcrumb,
-    { '@id': SITE_IDS.app },
-    buildFaqNode(DUAL_FORMAT_FAQS, PAGE_PATH),
+    buildArticleNode({
+      path: PAGE_PATH,
+      headline: 'How to record vertical and horizontal video at the same time',
+      description: PAGE_DESCRIPTION,
+      image: `${SITE_URL}/images/cameon-dual-format-recording.webp`,
+    }),
+    buildFaqNode(FAQS, PAGE_PATH),
   ],
 };
 
-export default function DualFormatLandingPage() {
+export default function DualFormatGuidePage() {
   return (
-    <FeaturePageShell
+    <GuideArticle
       featureKey="record-vertical-and-horizontal-video"
-      breadcrumbLabel="Dual Format 9:16 + 16:9"
+      currentPath={PAGE_PATH}
+      breadcrumbLabel="Dual Format Recording"
+      title="How to record vertical and horizontal video at the same time"
+      readTime="4 min read"
+      intro="To record vertical (9:16) and horizontal (16:9) video in a single take on iPhone or iPad, switch Cameon to Dual Lens mode, align your subject within the shared center zone using both live preview thumbnails, and press record once. You save both formats from the same performance without filming twice."
+      steps={STEPS}
+      tips={TIPS}
+      troubleshooting={TROUBLESHOOTING}
+      faqs={FAQS}
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.13em] text-[#c6c3bd]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#e63946]" />
-            DUAL-FORMAT VIDEO RECORDER
-          </p>
-          <h1 className="text-[clamp(36px,5vw,64px)] font-semibold leading-[1.04] tracking-[-0.06em]">
-            Record Vertical and Horizontal Video at the Same Time
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-[#c8c5be]">
-            Stop filming every scene twice or fighting aggressive timeline crops.
-            Cameon captures vertical 9:16 video for Reels, TikTok, and Shorts
-            alongside 16:9 widescreen video for YouTube in one continuous take.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <AppStoreBadge
-              href={APP_STORE_URL}
-              location="dual_format_hero"
-              secondaryEvent="feature_cta_click"
-              supportingText="Free HD starter · No watermarks"
-            />
-            <Link
-              href="/dual-camera-iphone"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4b4b47] px-5 text-sm font-medium text-[#f2efe9] transition-colors hover:border-[#777268] hover:bg-[#232323]"
-            >
-              Explore Front &amp; Back Camera
-            </Link>
-          </div>
-        </div>
-
-        <div className="mx-auto w-full max-w-[320px]">
-          <div className="overflow-hidden rounded-[34px] border border-[#3d3d3a] bg-[#0d0d0d] p-2 shadow-[0_28px_60px_rgba(0,0,0,0.65)]">
-            <Image
-              src="/images/cameon-dual-format-recording.webp"
-              alt="Cameon Dual Lens viewfinder capturing simultaneous 9:16 vertical and 16:9 horizontal video previews on iPhone"
-              width={720}
-              height={1377}
-              priority
-              sizes="(max-width: 768px) 80vw, 320px"
-              className="h-auto w-full rounded-[26px]"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-16 grid gap-6 rounded-2xl border border-[#32322f] bg-[#20201f] p-7 md:grid-cols-2 md:p-9">
-        <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#e63946]">
-            9:16 + 16:9 WORKFLOW
-          </p>
-          <h2 className="text-2xl font-medium tracking-[-0.04em] text-[#f2efe9] md:text-3xl">
-            How Dual-Format Recording Works
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-[#c4c1ba]">
-            When filming traditionally, horizontal widescreen leaves social
-            feeds stretched or clipped, while portrait recording limits your
-            YouTube and desktop framing. Cameon monitors both target aspect ratios
-            inside one live viewfinder so you deliver vertical 9:16 and
-            horizontal 16:9 videos cleanly from one take.
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#363634] bg-[#232323] p-5">
-            <p className="font-mono text-xs text-[#e63946]">9:16 PORTRAIT</p>
-            <h3 className="mt-2 text-base font-medium text-[#f2efe9]">
-              Reels, TikTok &amp; Shorts
-            </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#a8a6a0]">
-              Full-height vertical composition framed intentionally during
-              capture—no rushed pan-and-scan keyframes.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[#363634] bg-[#232323] p-5">
-            <p className="font-mono text-xs text-[#e63946]">16:9 LANDSCAPE</p>
-            <h3 className="mt-2 text-base font-medium text-[#f2efe9]">
-              YouTube &amp; Widescreen
-            </h3>
-            <p className="mt-1.5 text-sm leading-6 text-[#a8a6a0]">
-              Clean widescreen framing with room for graphics, B-roll pacing, and
-              desktop playback alongside vertical cuts.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-14">
-        <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#a8a6a0]">
-          STEP-BY-STEP INSTRUCTIONS
+      <section className="py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          What is the difference between 9:16 and 16:9?
+        </h2>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Aspect ratio describes the proportion of a video&apos;s width to its
+          height. Widescreen 16:9 fills desktop monitors, TVs, and horizontal
+          YouTube players, while portrait 9:16 fills handheld phone screens
+          used by Reels, Shorts, and TikTok. Shooting both simultaneously avoids
+          awkward black bars or rushed timeline reframing.
         </p>
-        <h2 className="mb-6 text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-          How to Record 9:16 and 16:9 in One Take
-        </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((step) => (
-            <article
-              key={step.number}
-              className="rounded-2xl border border-[#32322f] bg-[#20201f] p-5"
-            >
-              <p className="font-mono text-xs uppercase tracking-[0.13em] text-[#e63946]">
-                STEP {step.number}
-              </p>
-              <h3 className="mt-2 text-base font-medium text-[#f2efe9]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-[#b3b0a9]">
-                {step.body}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
 
-      <section className="mt-14 grid items-center gap-8 rounded-2xl border border-[#32322f] bg-[#20201f] p-7 lg:grid-cols-[1.15fr_0.85fr] lg:p-9">
-        <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.13em] text-[#a8a6a0]">
-            RECORDING VS CROPPING
-          </p>
-          <h2 className="text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-            Why Dual-Format Capture Beats Cropping Later
-          </h2>
-          <div className="mt-6 space-y-4">
-            {COMPARISON_ROWS.map((row) => (
-              <div
-                key={row.topic}
-                className="rounded-xl border border-[#353532] bg-[#181817] p-4"
-              >
-                <h3 className="text-sm font-semibold text-[#f2efe9]">
-                  {row.topic}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-[#c4c1ba]">
-                  <span className="font-mono text-xs uppercase text-[#7be0ab]">
-                    Cameon Dual Format:{' '}
-                  </span>
-                  {row.cameon}
-                </p>
-                <p className="mt-1 text-sm leading-6 text-[#a8a6a0]">
-                  <span className="font-mono text-xs uppercase text-[#9b9890]">
-                    Post Cropping:{' '}
-                  </span>
-                  {row.cropping}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mx-auto w-full max-w-[290px]">
-          <div className="overflow-hidden rounded-[32px] border border-[#3d3d3a] bg-[#0d0d0d] p-2">
-            <Image
-              src="/images/cameon-recording-library.webp"
-              alt="Cameon Saved Recordings library organizing Dual, Single, and Front/Back takes with resolution metadata"
-              width={720}
-              height={1033}
-              loading="lazy"
-              sizes="(max-width: 768px) 80vw, 290px"
-              className="h-auto w-full rounded-[24px]"
+        {/* Minimal inline framing schematic */}
+        <figure className="my-7 flex flex-col items-center">
+          <svg
+            viewBox="0 0 420 190"
+            className="w-full max-w-[420px] rounded-[12px] border border-white/[0.08] bg-[#141413] p-2"
+            role="img"
+            aria-label="Diagram showing a vertical 9:16 safe zone centered inside a horizontal 16:9 frame"
+          >
+            <rect
+              x="24"
+              y="26"
+              width="372"
+              height="138"
+              rx="6"
+              fill="#1d1d1b"
+              stroke="#6b6861"
+              strokeWidth="1.2"
             />
-          </div>
+            <rect
+              x="166"
+              y="14"
+              width="88"
+              height="162"
+              rx="6"
+              fill="rgba(230,57,70,0.08)"
+              stroke="#e63946"
+              strokeWidth="1.5"
+              strokeDasharray="4 3"
+            />
+            <circle cx="210" cy="76" r="16" fill="#d8d5ce" fillOpacity="0.22" stroke="#d8d5ce" strokeWidth="1.2" />
+            <path d="M188 122c4-18 40-18 44 0" fill="none" stroke="#d8d5ce" strokeWidth="1.2" strokeLinecap="round" />
+            <text x="40" y="48" fill="#a8a6a0" fontSize="11" fontFamily="monospace">
+              16:9
+            </text>
+            <text x="210" y="168" fill="#ff9ca3" fontSize="10" fontFamily="monospace" textAnchor="middle">
+              9:16 safe zone
+            </text>
+          </svg>
+          <figcaption className="mt-2.5 text-center text-[13px] text-[#a8a6a0]">
+            Keep primary subjects inside the center band so both 16:9 and 9:16
+            deliver clean headroom and framing.
+          </figcaption>
+        </figure>
+
+        {/* Responsive aspect-ratio comparison table */}
+        <div className="mt-6 overflow-x-auto rounded-[12px] border border-white/[0.08]">
+          <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
+            <thead>
+              <tr className="border-b border-white/[0.08] bg-white/[0.03] text-[#f5f5f3]">
+                <th className="px-4 py-3 font-semibold">Platform</th>
+                <th className="px-4 py-3 font-semibold">Aspect ratio</th>
+                <th className="px-4 py-3 font-semibold">Common resolution</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/[0.07] text-[#d8d5ce]">
+              {PLATFORM_RATIOS.map((row) => (
+                <tr key={row.platform}>
+                  <td className="px-4 py-2.5">{row.platform}</td>
+                  <td className="px-4 py-2.5 font-mono text-[13px] text-[#f5f5f3]">
+                    {row.ratio}
+                  </td>
+                  <td className="px-4 py-2.5 font-mono text-[13px] text-[#a8a6a0]">
+                    {row.typicalRes}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section className="mt-14">
-        <h2 className="mb-6 text-2xl font-medium tracking-[-0.04em] md:text-3xl">
-          Dual-Format Recording FAQs
+      <section className="border-t border-white/[0.08] py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          How to frame subjects for both formats
         </h2>
-        <div className="space-y-3">
-          {DUAL_FORMAT_FAQS.map((faq) => (
-            <div
-              key={faq.question}
-              className="rounded-2xl border border-[#363634] bg-[#232323] p-6"
-            >
-              <h3 className="text-base font-medium text-[#f2efe9]">
-                {faq.question}
-              </h3>
-              <p className="mt-2.5 text-sm leading-6 text-[#c4c1ba]">
-                {faq.answer}
-              </p>
-            </div>
-          ))}
-        </div>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Treat the 9:16 thumbnail as your inner boundary and the 16:9 thumbnail
+          as your establishing environment. Position eyes along the upper
+          rule-of-thirds line, avoid standing flush against one side of the
+          frame, and use the live thumbnails to verify that movement stays
+          visible before committing to a long take.
+        </p>
+
+        <GuideFigure
+          src="/images/cameon-guide-dual-thumbnails.webp"
+          alt="Cropped view of Cameon Dual Lens floating 9:16 and 16:9 live framing thumbnails and swap button"
+          width={350}
+          height={485}
+          maxWidthClass="max-w-[230px]"
+          caption="Cropped Dual Lens controls showing live 9:16 and 16:9 previews with the swap toggle."
+        />
       </section>
-    </FeaturePageShell>
+
+      <section className="border-t border-white/[0.08] py-8 min-[768px]:py-10">
+        <h2 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#f5f5f3] min-[768px]:text-[25px]">
+          Saving and exporting recordings
+        </h2>
+        <p className="mt-3 text-[16px] leading-[1.6] text-[#d8d5ce] min-[768px]:text-[17px]">
+          Every clip you record is stored locally inside Saved Recordings with
+          format labels (Dual, Single, or Front/Back), duration, resolution, and
+          frame rate metadata. Because processing happens on device and requires
+          no account sign-in, you can review takes offline and export clean
+          files directly to Photos without watermarks.
+        </p>
+
+        <GuideFigure
+          src="/images/cameon-recording-library.webp"
+          alt="Cameon Saved Recordings library organizing Dual, Single, and Front/Back clips with resolution labels"
+          width={720}
+          height={1033}
+          maxWidthClass="max-w-[230px]"
+          caption="Saved Recordings groups captures by mode with duration, resolution, and frame rate details."
+        />
+      </section>
+    </GuideArticle>
   );
 }
