@@ -3,6 +3,66 @@
 import { TrackedAppStoreLink } from '@/components/TrackedLinks';
 import type { AnalyticsEventName } from '@/lib/analytics';
 
+export type BadgeMetaIcon = 'hd' | 'shield' | 'devices' | 'check';
+
+export interface BadgeMetaItem {
+  icon: BadgeMetaIcon;
+  label: string;
+}
+
+const META_ICON_PATHS: Record<BadgeMetaIcon, React.ReactNode> = {
+  hd: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="M10 9.5v5l4.2-2.5L10 9.5Z" />
+    </>
+  ),
+  shield: (
+    <path d="m12 3 7.5 2.8V11c0 4.6-3.2 8.2-7.5 9.8C7.7 19.2 4.5 15.6 4.5 11V5.8L12 3Zm-3 9 2.2 2.2 4-4.2" />
+  ),
+  devices: (
+    <>
+      <rect x="3" y="4" width="11.5" height="16" rx="2" />
+      <path d="M7.5 17h2.5" />
+      <rect x="15.5" y="9" width="5.5" height="11" rx="1.2" />
+    </>
+  ),
+  check: <path d="m5 12 4.2 4.2L19 6.5" />,
+};
+
+function MetaRow({
+  items,
+  className,
+}: {
+  items: readonly BadgeMetaItem[];
+  className: string;
+}) {
+  return (
+    <ul className={`flex-wrap items-center gap-x-4 gap-y-1.5 ${className}`}>
+      {items.map((item) => (
+        <li
+          key={item.label}
+          className="inline-flex items-center gap-1.5 text-[12px] font-medium leading-none tracking-[0.005em] text-[#d4d1ca]"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5 shrink-0 text-[#a8a6a0]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {META_ICON_PATHS[item.icon]}
+          </svg>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Official Apple-styled white App Store badge sized for dark backgrounds
  * (~150px wide on compact mobile hero, +15% prominent size on desktop)
@@ -13,7 +73,8 @@ export function AppStoreBadge({
   location,
   secondaryEvent,
   supportingText,
-  mobileSupportingText,
+  supportingItems,
+  mobileSupportingItems,
   compactOnMobile = false,
   align = 'left',
 }: {
@@ -21,16 +82,28 @@ export function AppStoreBadge({
   location: string;
   secondaryEvent?: AnalyticsEventName;
   supportingText?: string;
-  mobileSupportingText?: string;
+  supportingItems?: readonly BadgeMetaItem[];
+  mobileSupportingItems?: readonly BadgeMetaItem[];
   compactOnMobile?: boolean;
-  align?: 'left' | 'center' | 'right';
+  align?: 'left' | 'center' | 'right' | 'center-mobile';
 }) {
   const alignClasses =
     align === 'center'
       ? 'items-center text-center'
-      : align === 'right'
-        ? 'items-start min-[768px]:items-end min-[768px]:text-right'
-        : 'items-start text-left';
+      : align === 'center-mobile'
+        ? 'items-center text-center min-[768px]:items-start min-[768px]:text-left'
+        : align === 'right'
+          ? 'items-start min-[768px]:items-end min-[768px]:text-right'
+          : 'items-start text-left';
+
+  const rowJustify =
+    align === 'center'
+      ? 'justify-center'
+      : align === 'center-mobile'
+        ? 'justify-center min-[768px]:justify-start'
+        : align === 'right'
+          ? 'justify-start min-[768px]:justify-end'
+          : 'justify-start';
 
   const sizeClasses = compactOnMobile
     ? 'h-[50px] w-[152px] gap-2 rounded-[10px] px-3 min-[768px]:h-[71px] min-[768px]:w-auto min-[768px]:min-w-[240px] min-[768px]:gap-3.5 min-[768px]:rounded-[12px] min-[768px]:px-6'
@@ -67,32 +140,36 @@ export function AppStoreBadge({
         </svg>
         <span className="flex flex-col text-left">
           <span
-            className={`${topLineClasses} font-medium leading-none tracking-[0.015em] text-black/80 whitespace-nowrap`}
+            className={`${topLineClasses} whitespace-nowrap font-medium leading-none tracking-[0.015em] text-black/80`}
           >
             Download on the
           </span>
           <span
-            className={`${bottomLineClasses} mt-0.5 font-semibold leading-[1.08] tracking-[-0.025em] text-black whitespace-nowrap`}
+            className={`${bottomLineClasses} mt-0.5 whitespace-nowrap font-semibold leading-[1.08] tracking-[-0.025em] text-black`}
           >
             App Store
           </span>
         </span>
       </TrackedAppStoreLink>
-      {mobileSupportingText && (
-        <p className="mt-2.5 text-[12px] font-medium leading-[1.3] tracking-[0.01em] text-[#c8c5be] min-[768px]:hidden">
-          {mobileSupportingText}
-        </p>
+
+      {mobileSupportingItems && mobileSupportingItems.length > 0 && (
+        <MetaRow
+          items={mobileSupportingItems}
+          className={`mt-2.5 flex justify-center min-[768px]:hidden`}
+        />
       )}
-      {supportingText && (
-        <p
-          className={`${mobileSupportingText ? 'hidden min-[768px]:flex' : 'flex'} mt-3 items-center gap-2 text-xs font-medium tracking-[0.01em] text-[#dad7d0] sm:text-[13px]`}
-        >
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#e63946]"
-          />
-          <span>{supportingText}</span>
-        </p>
+
+      {supportingItems && supportingItems.length > 0 ? (
+        <MetaRow
+          items={supportingItems}
+          className={`${mobileSupportingItems ? 'hidden min-[768px]:flex' : 'flex'} mt-3.5 ${rowJustify}`}
+        />
+      ) : (
+        supportingText && (
+          <p className="mt-3 text-xs font-medium tracking-[0.01em] text-[#dad7d0] sm:text-[13px]">
+            {supportingText}
+          </p>
+        )
       )}
     </div>
   );

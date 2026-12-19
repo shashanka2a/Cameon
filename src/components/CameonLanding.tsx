@@ -286,9 +286,16 @@ export function CameonLanding() {
                   location="hero_primary"
                   secondaryEvent="hero_cta_click"
                   compactOnMobile
-                  align="center"
-                  mobileSupportingText="Free to start · No watermark"
-                  supportingText="Free HD starter recording · No watermarks · iPhone & iPad"
+                  align="center-mobile"
+                  mobileSupportingItems={[
+                    { icon: 'hd', label: 'Free to start' },
+                    { icon: 'shield', label: 'No watermark' },
+                  ]}
+                  supportingItems={[
+                    { icon: 'hd', label: 'Free HD starter' },
+                    { icon: 'shield', label: 'No watermarks' },
+                    { icon: 'devices', label: 'iPhone & iPad' },
+                  ]}
                 />
               </div>
 
@@ -515,7 +522,10 @@ export function CameonLanding() {
                 href={APP_STORE_URL}
                 location="final_cta"
                 secondaryEvent="feature_cta_click"
-                supportingText="Free HD starter · Cancel Pro anytime in App Store settings"
+                supportingItems={[
+                  { icon: 'hd', label: 'Free HD starter' },
+                  { icon: 'check', label: 'Cancel anytime' },
+                ]}
                 align="right"
               />
             </div>
