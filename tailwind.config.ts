@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       screens: {
-        md: '50rem',
+        md: '800px',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'sans-serif'],
