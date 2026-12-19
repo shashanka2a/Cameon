@@ -16,8 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.shashank.store';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.xyz';
 const siteTitle = 'Cameon – Dual Camera & Dual Format Video Recorder';
 const siteDescription =
   'Record vertical and horizontal videos simultaneously on iPhone. Capture front and back cameras together, shoot in 4K and use a voice-synced teleprompter.';

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FeaturePageShell } from '@/components/FeaturePageShell';
-import { TrackedAppStoreLink } from '@/components/TrackedLinks';
+import { AppStoreBadge } from '@/components/AppStoreBadge';
 import { Icon } from '@/components/Icons';
 import {
   APP_STORE_URL,
@@ -119,16 +119,13 @@ export default function VoiceTeleprompterPage() {
             your script with your speech locally on device.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <TrackedAppStoreLink
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <AppStoreBadge
               href={APP_STORE_URL}
               location="teleprompter_hero"
               secondaryEvent="feature_cta_click"
-              className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f2efe9] px-6 text-sm font-semibold text-[#1a1a1a] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
-            >
-              Download on the App Store
-              <Icon name="arrow" className="!h-4 !w-4" />
-            </TrackedAppStoreLink>
+              supportingText="Free HD starter · No watermarks"
+            />
             <Link
               href="/record-vertical-and-horizontal-video"
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#4b4b47] px-5 text-sm font-medium text-[#f2efe9] transition-colors hover:border-[#777268] hover:bg-[#232323]"

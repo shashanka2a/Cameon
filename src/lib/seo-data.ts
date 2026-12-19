@@ -17,7 +17,7 @@ export interface FeaturePageSummary {
 }
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.shashank.store'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://cameon.xyz'
 ).replace(/\/$/, '');
 
 export const SITE_NAME = 'Cameon';

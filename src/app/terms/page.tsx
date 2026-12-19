@@ -70,7 +70,7 @@ const SECTIONS = [
     number: '01',
     title: 'Acceptance of These Terms',
     paragraphs: [
-      'By downloading, installing, or using the Cameon mobile application on iPhone or iPad, or visiting cameon.shashank.store (collectively, the “Service”), you agree to be bound by these Terms of Use (“Terms”) and our Privacy Policy.',
+      'By downloading, installing, or using the Cameon mobile application on iPhone or iPad, or visiting cameon.xyz (collectively, the “Service”), you agree to be bound by these Terms of Use (“Terms”) and our Privacy Policy.',
       'If you do not agree to these Terms, do not access or use the Service. You must be at least 13 years old (or the minimum age of digital consent in your jurisdiction) to use Cameon.',
     ],
   },

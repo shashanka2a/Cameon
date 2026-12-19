@@ -71,7 +71,7 @@ const SECTIONS = [
     number: '01',
     title: 'Who We Are & Scope',
     paragraphs: [
-      'This Privacy Policy explains how Cameon (“we”, “us”, or “our”) handles information when you use the Cameon mobile application on iPhone and iPad and visit our website at cameon.shashank.store (collectively, the “Service”).',
+      'This Privacy Policy explains how Cameon (“we”, “us”, or “our”) handles information when you use the Cameon mobile application on iPhone and iPad and visit our website at cameon.xyz (collectively, the “Service”).',
       'Cameon is built on a privacy-by-design architecture: you do not need to create an account to record dual-ratio or dual-camera video, and your creative media remains under your direct control on your device.',
     ],
   },
@@ -111,7 +111,7 @@ const SECTIONS = [
     number: '04',
     title: 'Website Information & Support Communications',
     paragraphs: [
-      'When you browse cameon.shashank.store, standard web server logs (such as IP address, browser type, and requested URL) may be temporarily processed by our hosting infrastructure strictly to deliver pages securely and prevent abuse.',
+      'When you browse cameon.xyz, standard web server logs (such as IP address, browser type, and requested URL) may be temporarily processed by our hosting infrastructure strictly to deliver pages securely and prevent abuse.',
       'If you email us for support or privacy inquiries, we use your email address and message contents solely to respond to and resolve your request.',
     ],
   },

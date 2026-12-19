@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { Logo } from '@/components/Logo';
+import { AppStoreBadge } from '@/components/AppStoreBadge';
 import { APP_STORE_URL, FEATURE_LANDING_PAGES } from '@/lib/seo-data';
 
 export const metadata: Metadata = {
@@ -50,22 +51,14 @@ export default function NotFound() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
+          <AppStoreBadge href={APP_STORE_URL} location="not_found_cta" />
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#f2efe9] px-6 text-sm font-semibold text-[#1a1a1a] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
+            className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#4b4b47] px-6 text-sm font-medium text-[#f2efe9] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#777268] hover:bg-[#232323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
           >
             Go to Homepage
             <Icon name="arrow" className="!h-4 !w-4" />
           </Link>
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-3 rounded-full border border-[#4b4b47] px-6 text-sm font-medium text-[#f2efe9] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#777268] hover:bg-[#232323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
-          >
-            Download on the App Store
-            <Icon name="arrow" className="!h-4 !w-4" />
-          </a>
         </div>
 
         <section

@@ -2,20 +2,20 @@
 
 > Dual camera video recorder for iPhone and iPad to capture vertical (9:16) and horizontal (16:9) video simultaneously in a single take, with zero watermarks.
 
-- Canonical URL: https://cameon.shashank.store/
+- Canonical URL: https://cameon.xyz/
 - App Store: https://apps.apple.com/app/id6844909698
 - Platforms: iPhone and iPad (iOS, iPadOS)
 - Category: Photo & Video
 
 ## Key Pages
 
-- [Home](https://cameon.shashank.store/)
-- [Record Vertical and Horizontal Video at the Same Time](https://cameon.shashank.store/record-vertical-and-horizontal-video)
-- [Record Front and Back Cameras Simultaneously](https://cameon.shashank.store/dual-camera-iphone)
-- [Voice-Synced Teleprompter for iPhone](https://cameon.shashank.store/voice-teleprompter)
-- [Support](https://cameon.shashank.store/support)
-- [Privacy Policy](https://cameon.shashank.store/privacy)
-- [Terms of Use](https://cameon.shashank.store/terms)
+- [Home](https://cameon.xyz/)
+- [Record Vertical and Horizontal Video at the Same Time](https://cameon.xyz/record-vertical-and-horizontal-video)
+- [Record Front and Back Cameras Simultaneously](https://cameon.xyz/dual-camera-iphone)
+- [Voice-Synced Teleprompter for iPhone](https://cameon.xyz/voice-teleprompter)
+- [Support](https://cameon.xyz/support)
+- [Privacy Policy](https://cameon.xyz/privacy)
+- [Terms of Use](https://cameon.xyz/terms)
 
 ## Core Capabilities
 
